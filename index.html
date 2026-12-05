@@ -62,7 +62,7 @@ nav a:hover{opacity:1;text-decoration:underline}
 .icons div{text-align:center;font-size:13px;color:var(--muted);font-weight:700;line-height:1.25}
 .icons i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
 .hero .cta-box{max-width:420px;text-align:center}
-.hero .cover{position:relative;text-align:center}
+.hero .cover{position:relative}
 .vtag{display:inline-block;background:#e8113c;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
 .hero .player{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--blue),0 30px 60px rgba(23,71,216,.3)}
 .hero .cover img{border-radius:14px;box-shadow:0 30px 60px rgba(23,71,216,.28);transform:rotate(2deg);width:100%;max-width:440px;margin-left:auto}
@@ -206,7 +206,7 @@ footer p+p{margin-top:8px}
   .hero .wrap,.benef .wrap,.offer .grid{grid-template-columns:1fr}
   .hero{padding-top:28px}
   .hero h1{font-size:32px}
-  .hero .cover{order:-1;max-width:330px;margin:0 auto;width:100%}
+  .hero .cover{order:-1;max-width:330px;margin:0 auto}
   .hero .cta-box,.icons{margin-left:auto;margin-right:auto}
   .hero .txt{text-align:center}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -268,17 +268,8 @@ footer p+p{margin-top:8px}
       </div>
     </div>
     <div class="cover">
-      <div class="vtag">▶ Assista antes que saia do ar</div>
-      <div class="player" id="player">
-      <video id="vsl" playsinline muted autoplay loop preload="auto" poster="assets/vsl-poster.jpg">
-        <source src="assets/vsl-caligrafia.mp4" type="video/mp4">
-      </video>
-      <button class="unmute" id="unmute" aria-label="Ativar o som e assistir do início">
-        <span class="ico">🔊</span>
-        <span class="pill">SEU VÍDEO JÁ COMEÇOU<br>Clique para ouvir</span>
-      </button>
-      <div class="vbar" id="vbar"></div>
-    </div>
+      <div class="badge-off"><span><b>-50%</b>SÓ HOJE</span></div>
+      <img src="assets/capa-caderno.jpg" alt="Capa do Caderno de Caligrafia do Professor Jonas" width="736" height="1040">
     </div>
   </div>
 </section>
@@ -297,7 +288,7 @@ footer p+p{margin-top:8px}
         <li>Estimula a coordenação motora e o foco</li>
         <li>Aumenta a autoconfiança na escrita</li>
         <li>Atividades progressivas e divertidas</li>
-        <li>Ideal para crianças do 1º ao 3º ano</li>
+        <li>Ideal para crianças da 1ª à 3ª classe</li>
       </ul>
     </div>
   </div>
@@ -340,17 +331,6 @@ footer p+p{margin-top:8px}
         <div class="draw">🏖️</div>
         <div class="lines"><div></div><div></div><div></div></div>
       </div>
-    </div>
-
-    <div class="demos">
-      <figure>
-        <video src="assets/demo-1.mp4" poster="assets/demo-1.jpg" muted loop playsinline preload="none" class="js-demo"></video>
-        <figcaption>Letra redonda passo a passo</figcaption>
-      </figure>
-      <figure>
-        <video src="assets/demo-2.mp4" poster="assets/demo-2.jpg" muted loop playsinline preload="none" class="js-demo"></video>
-        <figcaption>Alfabeto completo com tracejado</figcaption>
-      </figure>
     </div>
 
     <a href="#oferta" class="btn btn-pink js-cta">Quero garantir o meu!</a>
@@ -450,7 +430,7 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <h2>Perguntas frequentes</h2>
     <details><summary>Como vou receber o caderno?</summary><p>Logo após a confirmação do pagamento você recebe no seu e-mail o link para baixar o PDF. É só imprimir e começar.</p></details>
-    <details><summary>Para qual idade é indicado?</summary><p>Para crianças em fase de alfabetização, do 1º ao 3º ano do Ensino Fundamental (aprox. 5 a 9 anos).</p></details>
+    <details><summary>Para qual idade é indicado?</summary><p>Para crianças em fase de alfabetização, da 1ª à 3ª classe do Ensino Primário (aprox. 5 a 9 anos).</p></details>
     <details><summary>Posso imprimir mais de uma vez?</summary><p>Sim! Você pode imprimir quantas vezes quiser, para usar com irmãos ou repetir as atividades.</p></details>
     <details><summary>Quanto tempo por dia a criança precisa praticar?</summary><p>Apenas 10 a 15 minutos por dia já trazem resultado. As atividades são curtas e progressivas.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não ficar satisfeito, devolvemos 100% do seu dinheiro.</p></details>
@@ -521,19 +501,6 @@ let stock=CONFIG.STOCK_START;
 function setStock(){ document.getElementById('stockBar').style.width=stock+'%'; document.getElementById('stockPct').textContent=stock+'% vendidas'; }
 setStock();
 setInterval(()=>{ if(stock<CONFIG.STOCK_MAX){ stock++; setStock(); } }, 45000);
-
-/* ---------- VSL: autoplay mudo + "clique para ouvir" ---------- */
-const v=document.getElementById('vsl'), un=document.getElementById('unmute'), bar=document.getElementById('vbar');
-un.addEventListener('click',()=>{
-  v.loop=false; v.currentTime=0; v.muted=false; v.controls=false; v.play(); un.remove();
-  v.addEventListener('click',()=> v.paused ? v.play() : v.pause());
-});
-v.addEventListener('timeupdate',()=>{ if(!v.muted && v.duration){ bar.style.width=(v.currentTime/v.duration*100)+'%'; } });
-v.addEventListener('ended',()=>{ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
-
-/* ---------- Vídeos de demonstração tocam ao aparecer ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.4});
-document.querySelectorAll('.js-demo').forEach(el=>io.observe(el));
 
 /* ---------- Barra fixa mobile aparece depois do hero ---------- */
 const st=document.getElementById('sticky'), offer=document.getElementById('oferta');
