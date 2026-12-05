@@ -454,7 +454,7 @@ footer p+p{margin-top:8px}
    ========================================================= */
 const CONFIG = {
   // Link do seu checkout (Kiwify, Hotmart, Eduzz, Cakto...). Enquanto vazio, os botões levam à seção de oferta.
-  CHECKOUT_URL: "",
+  CHECKOUT_URL: "https://checkout.escalepay.com/7373467",
   // Duração do contador de urgência (minutos). Reinicia por visitante a cada 24h.
   TIMER_MINUTES: 15,
   // Barra de estoque: % inicial e % máximo ("vendidas")
@@ -462,13 +462,13 @@ const CONFIG = {
 };
 
 /* ---------- Checkout ---------- */
-document.querySelectorAll('.js-checkout').forEach(a=>{
+document.querySelectorAll('.js-checkout, .js-cta, .btn-head').forEach(a=>{
   a.href = CONFIG.CHECKOUT_URL || '#oferta';
   if (CONFIG.CHECKOUT_URL) a.target = '_self';
 });
 // Repassa UTMs para o checkout
 if (CONFIG.CHECKOUT_URL && location.search) {
-  document.querySelectorAll('.js-checkout').forEach(a=>{
+  document.querySelectorAll('.js-checkout, .js-cta, .btn-head').forEach(a=>{
     const u = new URL(a.href); new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v)); a.href = u;
   });
 }
