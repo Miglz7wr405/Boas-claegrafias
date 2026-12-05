@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Caligrafia – Professor Jonas</title>
+<meta name="description" content="Atividades práticas e divertidas para desenvolver uma caligrafia bonita, legível e confiante. Material em PDF pronto para imprimir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CONFIGURAÇÃO RÁPIDA → veja o <script> no fim da página
+   ========================================================= */
+:root{
+  --blue:#1747d8; --blue-dark:#0d34b0; --blue-soft:#eaf2ff;
+  --green:#22b14c; --green-dark:#17913b;
+  --pink:#ff3d7f; --pink-dark:#e0266a;
+  --yellow:#ffd84d; --yellow-soft:#fff3b8;
+  --ink:#141a33; --muted:#566079; --line:#e3e8f2;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.15}
+.hl{color:var(--blue)}
+
+/* ---------- Barra de urgência ---------- */
+.topbar{background:#e8113c;color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 12px;letter-spacing:.2px}
+.topbar b{background:#fff;color:#e8113c;border-radius:6px;padding:1px 7px;margin-left:4px;font-variant-numeric:tabular-nums}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:40;background:var(--blue);box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font-family:Fredoka;font-weight:700;line-height:.95;text-decoration:none;background:#fff;border-radius:12px;padding:5px 10px;font-size:13px;color:var(--blue)}
+.logo span{display:block;font-size:17px;background:linear-gradient(90deg,#ff3d7f,#ff9f1c,#22b14c,#1fb6ff,#7b4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:26px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline}
+.btn-head{background:var(--yellow);color:var(--ink);font-weight:800;text-decoration:none;padding:9px 16px;border-radius:10px;font-size:14px;white-space:nowrap}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Nunito;font-weight:900;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;border-radius:14px;padding:19px 34px;font-size:20px;letter-spacing:.3px;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(180deg,#34c95e,var(--green-dark));box-shadow:0 6px 0 #0f7a30,0 12px 24px rgba(34,177,76,.35)}
+.btn-pink{background:linear-gradient(180deg,#ff5d95,var(--pink-dark));box-shadow:0 6px 0 #b51a53,0 12px 24px rgba(255,61,127,.3)}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--muted);margin-top:12px;font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:46px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:44px;font-weight:600}
+.hero h1 .big{color:var(--blue);font-weight:700}
+.hero p.sub{font-size:18px;color:var(--muted);margin:18px 0 26px;max-width:480px}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px;max-width:480px}
+.icons div{text-align:center;font-size:13px;color:var(--muted);font-weight:700;line-height:1.25}
+.icons i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
+.hero .cta-box{max-width:420px;text-align:center}
+.hero .cover{position:relative}
+.hero .cover img{border-radius:14px;box-shadow:0 30px 60px rgba(23,71,216,.28);transform:rotate(2deg);width:100%;max-width:440px;margin-left:auto}
+.badge-off{position:absolute;top:-14px;left:-6px;background:var(--pink);color:#fff;font-family:Fredoka;font-weight:700;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.05;box-shadow:0 8px 20px rgba(255,61,127,.4);transform:rotate(-12deg)}
+.badge-off b{font-size:26px;display:block}
+
+/* ---------- VSL ---------- */
+.vsl{background:linear-gradient(180deg,#0d2a8a,#1747d8);padding:52px 0 60px;color:#fff;text-align:center}
+.vsl .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;text-transform:uppercase;letter-spacing:.5px}
+.vsl h2{font-size:34px;margin:16px auto 8px;max-width:760px}
+.vsl h2 em{font-style:normal;color:var(--yellow)}
+.vsl p.lead{opacity:.9;max-width:620px;margin:0 auto 28px;font-size:17px}
+.player{position:relative;width:100%;max-width:380px;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 30px 60px rgba(0,0,0,.45);aspect-ratio:9/16}
+.player video,.player iframe{width:100%;height:100%;object-fit:cover;border:0}
+.unmute{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,20,60,.45);cursor:pointer;border:0;color:#fff;font-family:Nunito;width:100%}
+.unmute .pill{background:#e8113c;border-radius:14px;padding:16px 22px;font-weight:900;font-size:17px;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 1.6s infinite}
+.unmute .ico{font-size:44px}
+.vbar{position:absolute;left:0;bottom:0;height:6px;background:var(--yellow);width:0;transition:width .3s linear}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:700;opacity:.92}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:#30e36b;box-shadow:0 0 0 4px rgba(48,227,107,.25)}
+.after-vsl{margin-top:30px}
+
+/* ---------- Benefícios ---------- */
+.benef{background:var(--blue-soft);padding:60px 0}
+.benef .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.benef .photo{position:relative}
+.benef .photo img{border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.15);transform:rotate(-2deg);aspect-ratio:4/5;object-fit:cover;width:100%}
+.benef .photo .stick{position:absolute;right:-10px;bottom:22px;background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.12);font-size:14px}
+.pill-title{display:inline-block;background:var(--blue);color:#fff;font-family:Fredoka;font-weight:600;font-size:24px;padding:10px 22px;border-radius:10px;margin-bottom:24px}
+.checks{list-style:none;display:grid;gap:16px}
+.checks li{display:flex;gap:12px;font-size:18px;font-weight:600;align-items:flex-start}
+.checks li:before{content:"✓";color:var(--blue);font-weight:900;font-size:20px;line-height:1.2}
+
+/* ---------- Conteúdo ---------- */
+.conteudo{padding:64px 0;text-align:center}
+.conteudo h2{font-size:32px;font-weight:600;margin-bottom:34px}
+.sheets{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:38px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px rgba(20,26,51,.07);padding:14px 12px;text-align:left;min-height:250px;position:relative;transition:transform .2s}
+.sheet:hover{transform:translateY(-6px) rotate(-1deg)}
+.sheet h4{font-family:Fredoka;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.sheet h4 small{font-size:22px}
+.sheet .lbl{font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.trace{font-family:"Dancing Script",cursive;font-size:30px;line-height:1.45;color:#c9ced9;border-bottom:1px dashed #d8dde8;letter-spacing:4px;white-space:nowrap;overflow:hidden}
+.trace.dark{color:var(--ink)}
+.nums{font-family:Fredoka;font-size:26px;letter-spacing:6px;color:#c9ced9;border-bottom:1px dashed #d8dde8;line-height:1.5}
+.nums.dark{color:var(--ink)}
+.words div{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #d8dde8;padding:7px 0;font-weight:800;color:#9aa2b5;font-size:14px;letter-spacing:1px}
+.phr{font-weight:800;font-size:13px;color:#3a4260;line-height:1.5;border-bottom:1px dashed #d8dde8;padding:7px 0}
+.draw{height:96px;border-radius:8px;background:linear-gradient(180deg,#bfe6ff 0 55%,#ffe39a 55%);display:grid;place-items:center;font-size:40px;margin:6px 0 8px}
+.lines div{border-bottom:1px dashed #d8dde8;height:22px}
+.demos{display:flex;justify-content:center;gap:18px;margin:0 0 38px;flex-wrap:wrap}
+.demos figure{width:200px}
+.demos video{border-radius:14px;aspect-ratio:9/16;object-fit:cover;width:100%;background:#000;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.demos figcaption{font-size:13px;color:var(--muted);font-weight:700;margin-top:8px}
+
+/* ---------- Depoimentos ---------- */
+.depo{background:var(--yellow);padding:56px 0 60px;text-align:center}
+.depo h2{font-size:32px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:16px;padding:22px;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.stars{color:#ffb400;font-size:20px;letter-spacing:2px;text-align:center;margin-bottom:12px}
+.card .who{display:flex;gap:12px;align-items:flex-start}
+.avatar{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-weight:700;color:#fff;font-size:18px}
+.card p{font-size:15px;font-weight:600}
+.card .name{font-size:14px;color:var(--muted);font-weight:800;margin-top:12px}
+
+/* ---------- Bônus ---------- */
+.bonus{padding:64px 0;text-align:center;background:#fff}
+.bonus h2{font-size:32px;margin-bottom:8px}
+.bonus p.lead{color:var(--muted);margin-bottom:30px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.bcard{border:2px dashed #c8d6ff;border-radius:16px;padding:22px;position:relative;background:#fbfcff}
+.bcard .n{position:absolute;top:-13px;left:18px;background:var(--pink);color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px}
+.bcard i{font-style:normal;font-size:36px}
+.bcard h3{font-size:19px;margin:8px 0 6px}
+.bcard p{font-size:15px;color:var(--muted)}
+.bcard .val{margin-top:10px;font-weight:800;font-size:14px}
+.bcard .val s{color:#e8113c}
+.bcard .val b{color:var(--green-dark)}
+
+/* ---------- Garantia ---------- */
+.gar{background:var(--blue-soft);padding:46px 0}
+.gar .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center}
+.seal{width:150px;height:150px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fredoka;font-weight:700;box-shadow:0 0 0 8px #fff,0 0 0 12px var(--blue);line-height:1}
+.seal b{font-size:52px;display:block}
+.seal small{font-size:14px;letter-spacing:1px;display:block}
+.seal .rib{background:#0d2a8a;font-size:13px;padding:5px 10px;border-radius:6px;margin-top:6px;display:inline-block}
+.gar h3{font-size:28px}
+.gar p{font-size:18px;color:var(--muted);margin-top:8px;max-width:520px}
+.lock{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:58px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+
+/* ---------- Oferta ---------- */
+.offer{background:radial-gradient(circle at 80% 10%,#2a63ff,var(--blue) 45%,#0d2a8a);color:#fff;padding:60px 0 64px;position:relative;overflow:hidden}
+.offer .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.offer h2{font-size:34px;color:var(--yellow)}
+.offer ul{list-style:none;margin-top:24px;display:grid;gap:14px}
+.offer li{display:flex;gap:12px;font-size:17px;font-weight:700;align-items:center}
+.offer li:before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:14px}
+.pricebox{border:2px solid rgba(255,255,255,.55);border-radius:20px;padding:26px;text-align:center;background:rgba(255,255,255,.06);position:relative}
+.pricebox .from{font-size:18px;font-weight:700;opacity:.9}
+.pricebox .from s{color:#ffb3c8}
+.pricebox .por{font-size:22px;font-weight:800}
+.pricebox .price{font-family:Fredoka;font-size:68px;color:var(--yellow);line-height:1;margin:6px 0}
+.pricebox .inst{font-size:18px;font-weight:700}
+.timer{display:flex;justify-content:center;gap:8px;margin:18px 0 6px}
+.timer div{background:#fff;color:var(--ink);border-radius:10px;min-width:62px;padding:8px 4px;font-family:Fredoka;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-family:Nunito;font-size:11px;color:var(--muted);font-weight:800;margin-top:4px}
+.timer-lbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+.stock{margin-top:16px;text-align:left}
+.stock .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
+.stock .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}
+.stock .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff3d7f);border-radius:999px}
+.offer .cta-final{text-align:center;margin-top:40px}
+.offer .btn{font-size:22px;padding:22px 40px}
+.trust{display:flex;justify-content:center;gap:28px;margin-top:16px;font-size:14px;font-weight:700;opacity:.9;flex-wrap:wrap}
+.plane{position:absolute;right:4%;top:24px;font-size:54px;transform:rotate(-12deg);opacity:.9}
+
+/* ---------- FAQ ---------- */
+.faq{padding:60px 0}
+.faq h2{text-align:center;font-size:32px;margin-bottom:28px}
+.faq details{max-width:760px;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.faq summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted)}
+.faq .cta{text-align:center;margin-top:34px}
+
+footer{background:#0b1a4d;color:#c4cbe4;text-align:center;padding:30px 20px;font-size:13px}
+footer p+p{margin-top:8px}
+
+/* ---------- Barra fixa mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.14);padding:10px 14px;display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .p{font-weight:800;font-size:13px;line-height:1.15}
+.sticky .p b{display:block;color:var(--green-dark);font-size:20px;font-family:Fredoka}
+.sticky .btn{flex:1;font-size:15px;padding:14px 10px;box-shadow:0 4px 0 #0f7a30}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap,.benef .wrap,.offer .grid{grid-template-columns:1fr}
+  .hero{padding-top:28px}
+  .hero h1{font-size:32px}
+  .hero .cover{order:-1;max-width:330px;margin:0 auto}
+  .hero .cta-box,.icons{margin-left:auto;margin-right:auto}
+  .hero .txt{text-align:center}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .sheets{grid-template-columns:repeat(3,1fr)}
+  .cards,.bgrid{grid-template-columns:1fr}
+  .gar .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .gar p{margin-left:auto;margin-right:auto}
+  .lock{display:none}
+  .benef .photo{max-width:340px;margin:0 auto}
+  .vsl h2,.conteudo h2,.depo h2,.bonus h2,.faq h2{font-size:26px}
+  .offer h2{font-size:28px;text-align:center}
+  .btn{font-size:17px;padding:17px 22px;width:100%}
+  .sticky{display:flex}
+  body{padding-bottom:76px}
+  .plane{display:none}
+}
+@media (max-width:520px){
+  .sheets{grid-template-columns:repeat(2,1fr)}
+  .icons{grid-template-columns:repeat(2,1fr)}
+  .pricebox .price{font-size:56px}
+  .timer div{min-width:54px;font-size:24px}
+  .demos figure{width:44%}
+}
+</style>
+</head>
+<body>
+
+<!-- Barra de urgência -->
+<div class="topbar">🔥 OFERTA ESPECIAL VÁLIDA SOMENTE HOJE, <span id="hoje"></span> — termina em <b id="topTimer">00:00:00</b></div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">CADERNO DE<span>CALIGRAFIA</span></a>
+    <nav>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#garantia">Garantia</a>
+    </nav>
+    <a href="#oferta" class="btn-head">Quero o meu!</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <h1>O caderno que transforma <span class="big">a letra do seu filho</span> e abre portas para um futuro incrível!</h1>
+      <p class="sub">Atividades práticas e divertidas para desenvolver uma caligrafia bonita, legível e confiante.</p>
+      <div class="icons">
+        <div><i>✏️</i>Letra por letra + prática</div>
+        <div><i>🧠</i>Mais foco e concentração</div>
+        <div><i>📖</i>Aprendizado divertido</div>
+        <div><i>⭐</i>Resultados visíveis</div>
+      </div>
+      <div class="cta-box">
+        <a href="#oferta" class="btn btn-green pulse js-cta">Quero o meu agora!</a>
+        <div class="secure">🔒 Compra 100% segura</div>
+      </div>
+    </div>
+    <div class="cover">
+      <div class="badge-off"><span><b>-52%</b>SÓ HOJE</span></div>
+      <img src="assets/capa-caderno.jpg" alt="Capa do Caderno de Caligrafia do Professor Jonas – 1º ano Ensino Fundamental" width="736" height="1040">
+    </div>
+  </div>
+</section>
+
+<!-- VSL -->
+<section class="vsl" id="video">
+  <div class="wrap">
+    <span class="tag">▶ Assista antes que saia do ar</span>
+    <h2>Veja como seu filho pode ter uma <em>letra bonita e legível</em> em poucas semanas</h2>
+    <p class="lead">Só alguns minutos por dia, com atividades guiadas letra por letra. Aperte o play e veja na prática.</p>
+
+    <div class="player" id="player">
+      <video id="vsl" playsinline muted autoplay loop preload="auto" poster="assets/vsl-poster.jpg">
+        <source src="assets/vsl-caligrafia.mp4" type="video/mp4">
+      </video>
+      <button class="unmute" id="unmute" aria-label="Ativar o som e assistir do início">
+        <span class="ico">🔊</span>
+        <span class="pill">SEU VÍDEO JÁ COMEÇOU<br>Clique para ouvir</span>
+      </button>
+      <div class="vbar" id="vbar"></div>
+    </div>
+
+    <div class="live"><span id="vagasTxt">Restam poucas unidades com desconto hoje</span></div>
+
+    <div class="after-vsl">
+      <a href="#oferta" class="btn btn-green pulse js-cta">Sim! Quero garantir o meu</a>
+      <div class="secure" style="color:#dfe6ff">🔒 Pagamento seguro · Acesso imediato</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="benef" id="beneficios">
+  <div class="wrap">
+    <div class="photo">
+      <img src="assets/pratica.jpg" alt="Criança praticando caligrafia letra por letra" loading="lazy">
+      <div class="stick">✍️ Aa · Bb · Cc</div>
+    </div>
+    <div>
+      <div class="pill-title">Benefícios que fazem a diferença</div>
+      <ul class="checks">
+        <li>Desenvolve uma caligrafia bonita e legível</li>
+        <li>Estimula a coordenação motora e o foco</li>
+        <li>Aumenta a autoconfiança na escrita</li>
+        <li>Atividades progressivas e divertidas</li>
+        <li>Ideal para crianças do 1º ao 3º ano</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDO -->
+<section class="conteudo" id="conteudo">
+  <div class="wrap">
+    <h2>Veja o que seu filho vai encontrar<br>neste <span class="hl">caderno incrível:</span></h2>
+
+    <div class="sheets">
+      <div class="sheet">
+        <h4>Aa <small>🐝</small></h4>
+        <div class="trace dark">Aa</div><div class="trace">Aa Aa</div><div class="trace">Aa Aa</div><div class="trace">Aa Aa</div>
+      </div>
+      <div class="sheet">
+        <h4>Bb <small>⚽</small></h4>
+        <div class="lbl">Bola · Bebê · Bico</div>
+        <div class="trace dark">Bb</div><div class="trace">Bb Bb</div><div class="trace">Bb Bb</div><div class="trace">Bb Bb</div>
+      </div>
+      <div class="sheet">
+        <h4>1 2 3</h4>
+        <div style="font-size:22px;margin:4px 0">🍎🍎🍎</div>
+        <div class="nums dark">123</div><div class="nums">123</div><div class="nums">123</div><div class="nums">123</div>
+      </div>
+      <div class="sheet">
+        <h4 style="font-size:16px">Palavras</h4>
+        <div class="words">
+          <div>⚽ BOLA</div><div>🏠 CASA</div><div>🪑 MESA</div><div>📕 LIVRO</div>
+        </div>
+      </div>
+      <div class="sheet">
+        <h4 style="font-size:16px">Frases</h4>
+        <div class="phr">EU GOSTO<br>DE ESTUDAR.</div>
+        <div class="phr">A ESCOLA É<br>MEU LUGAR.</div>
+        <div class="lines"><div></div><div></div></div>
+      </div>
+      <div class="sheet">
+        <h4 style="font-size:16px">Desenhe e escreva</h4>
+        <div class="draw">🏖️</div>
+        <div class="lines"><div></div><div></div><div></div></div>
+      </div>
+    </div>
+
+    <div class="demos">
+      <figure>
+        <video src="assets/demo-1.mp4" poster="assets/demo-1.jpg" muted loop playsinline preload="none" class="js-demo"></video>
+        <figcaption>Letra redonda passo a passo</figcaption>
+      </figure>
+      <figure>
+        <video src="assets/demo-2.mp4" poster="assets/demo-2.jpg" muted loop playsinline preload="none" class="js-demo"></video>
+        <figcaption>Alfabeto completo com tracejado</figcaption>
+      </figure>
+    </div>
+
+    <a href="#oferta" class="btn btn-pink js-cta">Quero garantir o meu!</a>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <h2>Quem já comprou, recomenda!</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <div class="who"><div class="avatar" style="background:#ff7aa8">J</div><p>Meu filho amou! Está escrevendo com muito mais confiança e a letra melhorou demais.</p></div>
+        <div class="name">Juliana M.</div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <div class="who"><div class="avatar" style="background:#1747d8">C</div><p>As atividades são lindas e super bem pensadas. Recomendo muito!</p></div>
+        <div class="name">Carlos A.</div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <div class="who"><div class="avatar" style="background:#22b14c">R</div><p>Chegou rápido e meu filho não larga o caderno! Excelente material.</p></div>
+        <div class="name">Renata S.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus">
+  <div class="wrap">
+    <h2>🎁 Bônus exclusivos para quem comprar <span class="hl">hoje</span></h2>
+    <p class="lead">Você leva tudo isso junto com o Caderno de Caligrafia, sem pagar nada a mais.</p>
+    <div class="bgrid">
+      <div class="bcard"><span class="n">BÔNUS 1</span><i>🔤</i><h3>Alfabeto Cursivo Ilustrado</h3><p>Pranchas com todas as letras maiúsculas e minúsculas para treinar a letra de mão.</p><div class="val">De <s>R$27</s> por <b>GRÁTIS</b></div></div>
+      <div class="bcard"><span class="n">BÔNUS 2</span><i>🏅</i><h3>Certificado “Escritor Campeão”</h3><p>Para imprimir e entregar quando a criança terminar o caderno. Motivação lá em cima!</p><div class="val">De <s>R$17</s> por <b>GRÁTIS</b></div></div>
+      <div class="bcard"><span class="n">BÔNUS 3</span><i>📅</i><h3>Plano de 30 Dias</h3><p>Roteiro simples de 10 minutos por dia para os pais acompanharem a evolução.</p><div class="val">De <s>R$19</s> por <b>GRÁTIS</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="gar" id="garantia">
+  <div class="wrap">
+    <div class="seal"><div><b>7</b><small>DIAS</small><span class="rib">GARANTIA</span></div></div>
+    <div>
+      <h3>Compra 100% segura!</h3>
+      <p>Se por qualquer motivo você não ficar satisfeito, devolvemos seu dinheiro em até 7 dias. Sem perguntas e sem burocracia.</p>
+    </div>
+    <div class="lock">🔒</div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer" id="oferta">
+  <div class="plane">✈️</div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>Pronto para transformar a escrita e o futuro do seu filho?</h2>
+        <ul>
+          <li>Material em PDF – pronto para imprimir</li>
+          <li>Acesso imediato após a compra</li>
+          <li>Imprima quantas vezes quiser</li>
+          <li>Bônus exclusivos para os primeiros compradores</li>
+          <li>Garantia incondicional de 7 dias</li>
+        </ul>
+      </div>
+      <div class="pricebox">
+        <div class="from">De <s>R$77,00</s></div>
+        <div class="por">Por apenas</div>
+        <div class="price">R$37,00</div>
+        <div class="inst">ou 3x de R$12,33 <small>sem juros</small></div>
+        <div class="timer" aria-live="polite">
+          <div><span id="h">00</span><small>HORAS</small></div>
+          <div><span id="m">00</span><small>MIN</small></div>
+          <div><span id="s">00</span><small>SEG</small></div>
+        </div>
+        <div class="timer-lbl">⏰ O desconto acaba quando o relógio zerar</div>
+        <div class="stock">
+          <div class="t"><span>Unidades com desconto</span><span id="stockPct">87% vendidas</span></div>
+          <div class="bar"><i id="stockBar" style="width:87%"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-final">
+      <a href="#" class="btn btn-green pulse js-checkout">Sim! Quero o caderno do meu filho agora!</a>
+      <div class="trust"><span>💳 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>🛡️ Garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como vou receber o caderno?</summary><p>Logo após a confirmação do pagamento você recebe no seu e-mail o link para baixar o PDF. É só imprimir e começar.</p></details>
+    <details><summary>Para qual idade é indicado?</summary><p>Para crianças em fase de alfabetização, do 1º ao 3º ano do Ensino Fundamental (aprox. 5 a 9 anos).</p></details>
+    <details><summary>Posso imprimir mais de uma vez?</summary><p>Sim! Você pode imprimir quantas vezes quiser, para usar com irmãos ou repetir as atividades.</p></details>
+    <details><summary>Quanto tempo por dia a criança precisa praticar?</summary><p>Apenas 10 a 15 minutos por dia já trazem resultado. As atividades são curtas e progressivas.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não ficar satisfeito, devolvemos 100% do seu dinheiro.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito (em até 3x sem juros) e boleto.</p></details>
+    <div class="cta"><a href="#oferta" class="btn btn-green js-cta">Quero o meu agora!</a></div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="ano"></span> Caderno de Caligrafia · Professor Jonas. Todos os direitos reservados.</p>
+  <p>Este produto não garante a obtenção de resultados. Os resultados podem variar de criança para criança.</p>
+</footer>
+
+<!-- Barra fixa mobile -->
+<div class="sticky" id="sticky">
+  <div class="p">Só hoje<b>R$37,00</b></div>
+  <a href="#" class="btn btn-green js-checkout">Quero o meu!</a>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — edite aqui
+   ========================================================= */
+const CONFIG = {
+  // Link do seu checkout (Kiwify, Hotmart, Eduzz, Cakto...). Enquanto vazio, os botões levam à seção de oferta.
+  CHECKOUT_URL: "",
+  // Duração do contador de urgência (minutos). Reinicia por visitante a cada 24h.
+  TIMER_MINUTES: 15,
+  // Barra de estoque: % inicial e % máximo ("vendidas")
+  STOCK_START: 83, STOCK_MAX: 94
+};
+
+/* ---------- Checkout ---------- */
+document.querySelectorAll('.js-checkout').forEach(a=>{
+  a.href = CONFIG.CHECKOUT_URL || '#oferta';
+  if (CONFIG.CHECKOUT_URL) a.target = '_self';
+});
+// Repassa UTMs para o checkout
+if (CONFIG.CHECKOUT_URL && location.search) {
+  document.querySelectorAll('.js-checkout').forEach(a=>{
+    const u = new URL(a.href); new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v)); a.href = u;
+  });
+}
+
+/* ---------- Data de hoje ---------- */
+const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const d=new Date();
+document.getElementById('hoje').textContent = d.getDate()+' de '+meses[d.getMonth()];
+document.getElementById('ano').textContent = d.getFullYear();
+
+/* ---------- Contador (persistente por visitante) ---------- */
+const KEY='cal_deadline';
+let deadline=+localStorage.getItem(KEY);
+if(!deadline || deadline < Date.now()-864e5){ deadline = Date.now()+CONFIG.TIMER_MINUTES*60e3; localStorage.setItem(KEY,deadline); }
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let left=Math.max(0,deadline-Date.now());
+  const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4), s=Math.floor(left%6e4/1e3);
+  document.getElementById('h').textContent=pad(h);
+  document.getElementById('m').textContent=pad(m);
+  document.getElementById('s').textContent=pad(s);
+  document.getElementById('topTimer').textContent=pad(h)+':'+pad(m)+':'+pad(s);
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Barra de estoque ---------- */
+let stock=CONFIG.STOCK_START;
+function setStock(){ document.getElementById('stockBar').style.width=stock+'%'; document.getElementById('stockPct').textContent=stock+'% vendidas'; }
+setStock();
+setInterval(()=>{ if(stock<CONFIG.STOCK_MAX){ stock++; setStock(); } }, 45000);
+
+/* ---------- VSL: autoplay mudo + "clique para ouvir" ---------- */
+const v=document.getElementById('vsl'), un=document.getElementById('unmute'), bar=document.getElementById('vbar');
+un.addEventListener('click',()=>{
+  v.loop=false; v.currentTime=0; v.muted=false; v.controls=false; v.play(); un.remove();
+  v.addEventListener('click',()=> v.paused ? v.play() : v.pause());
+});
+v.addEventListener('timeupdate',()=>{ if(!v.muted && v.duration){ bar.style.width=(v.currentTime/v.duration*100)+'%'; } });
+v.addEventListener('ended',()=>{ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
+
+/* ---------- Vídeos de demonstração tocam ao aparecer ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.4});
+document.querySelectorAll('.js-demo').forEach(el=>io.observe(el));
+
+/* ---------- Barra fixa mobile aparece depois do hero ---------- */
+const st=document.getElementById('sticky'), offer=document.getElementById('oferta');
+addEventListener('scroll',()=>{
+  const past = scrollY > 500;
+  const r = offer.getBoundingClientRect(); const inOffer = r.top < innerHeight && r.bottom > 0;
+  st.classList.toggle('show', past && !inOffer);
+},{passive:true});
+</script>
+</body>
+</html>
