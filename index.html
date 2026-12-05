@@ -62,7 +62,9 @@ nav a:hover{opacity:1;text-decoration:underline}
 .icons div{text-align:center;font-size:13px;color:var(--muted);font-weight:700;line-height:1.25}
 .icons i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
 .hero .cta-box{max-width:420px;text-align:center}
-.hero .cover{position:relative}
+.hero .cover{position:relative;text-align:center}
+.vtag{display:inline-block;background:#e8113c;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.hero .player{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--blue),0 30px 60px rgba(23,71,216,.3)}
 .hero .cover img{border-radius:14px;box-shadow:0 30px 60px rgba(23,71,216,.28);transform:rotate(2deg);width:100%;max-width:440px;margin-left:auto}
 .badge-off{position:absolute;top:-14px;left:-6px;background:var(--pink);color:#fff;font-family:Fredoka;font-weight:700;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.05;box-shadow:0 8px 20px rgba(255,61,127,.4);transform:rotate(-12deg)}
 .badge-off b{font-size:26px;display:block}
@@ -204,7 +206,7 @@ footer p+p{margin-top:8px}
   .hero .wrap,.benef .wrap,.offer .grid{grid-template-columns:1fr}
   .hero{padding-top:28px}
   .hero h1{font-size:32px}
-  .hero .cover{order:-1;max-width:330px;margin:0 auto}
+  .hero .cover{order:-1;max-width:330px;margin:0 auto;width:100%}
   .hero .cta-box,.icons{margin-left:auto;margin-right:auto}
   .hero .txt{text-align:center}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -266,20 +268,8 @@ footer p+p{margin-top:8px}
       </div>
     </div>
     <div class="cover">
-      <div class="badge-off"><span><b>-52%</b>SÓ HOJE</span></div>
-      <img src="assets/capa-caderno.jpg" alt="Capa do Caderno de Caligrafia do Professor Jonas – 1º ano Ensino Fundamental" width="736" height="1040">
-    </div>
-  </div>
-</section>
-
-<!-- VSL -->
-<section class="vsl" id="video">
-  <div class="wrap">
-    <span class="tag">▶ Assista antes que saia do ar</span>
-    <h2>Veja como seu filho pode ter uma <em>letra bonita e legível</em> em poucas semanas</h2>
-    <p class="lead">Só alguns minutos por dia, com atividades guiadas letra por letra. Aperte o play e veja na prática.</p>
-
-    <div class="player" id="player">
+      <div class="vtag">▶ Assista antes que saia do ar</div>
+      <div class="player" id="player">
       <video id="vsl" playsinline muted autoplay loop preload="auto" poster="assets/vsl-poster.jpg">
         <source src="assets/vsl-caligrafia.mp4" type="video/mp4">
       </video>
@@ -289,12 +279,6 @@ footer p+p{margin-top:8px}
       </button>
       <div class="vbar" id="vbar"></div>
     </div>
-
-    <div class="live"><span id="vagasTxt">Restam poucas unidades com desconto hoje</span></div>
-
-    <div class="after-vsl">
-      <a href="#oferta" class="btn btn-green pulse js-cta">Sim! Quero garantir o meu</a>
-      <div class="secure" style="color:#dfe6ff">🔒 Pagamento seguro · Acesso imediato</div>
     </div>
   </div>
 </section>
