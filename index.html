@@ -62,7 +62,7 @@ nav a:hover{opacity:1;text-decoration:underline}
 .icons div{text-align:center;font-size:13px;color:var(--muted);font-weight:700;line-height:1.25}
 .icons i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
 .hero .cta-box{max-width:420px;text-align:center}
-.hero .cover{position:relative}
+.hero .cover{position:relative;text-align:center}
 .vtag{display:inline-block;background:#e8113c;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
 .hero .player{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--blue),0 30px 60px rgba(23,71,216,.3)}
 .hero .cover img{border-radius:14px;box-shadow:0 30px 60px rgba(23,71,216,.28);transform:rotate(2deg);width:100%;max-width:440px;margin-left:auto}
@@ -206,7 +206,7 @@ footer p+p{margin-top:8px}
   .hero .wrap,.benef .wrap,.offer .grid{grid-template-columns:1fr}
   .hero{padding-top:28px}
   .hero h1{font-size:32px}
-  .hero .cover{order:-1;max-width:330px;margin:0 auto}
+  .hero .cover{order:-1;max-width:330px;margin:0 auto;width:100%}
   .hero .cta-box,.icons{margin-left:auto;margin-right:auto}
   .hero .txt{text-align:center}
   .hero p.sub{margin-left:auto;margin-right:auto}
@@ -268,8 +268,17 @@ footer p+p{margin-top:8px}
       </div>
     </div>
     <div class="cover">
-      <div class="badge-off"><span><b>-50%</b>SÓ HOJE</span></div>
-      <img src="assets/capa-caderno.jpg" alt="Capa do Caderno de Caligrafia do Professor Jonas" width="736" height="1040">
+      <div class="vtag">▶ Assista antes que saia do ar</div>
+      <div class="player" id="player">
+      <video id="vsl" playsinline muted autoplay loop preload="auto" poster="assets/vsl-poster.jpg">
+        <source src="assets/vsl-caligrafia.mp4" type="video/mp4">
+      </video>
+      <button class="unmute" id="unmute" aria-label="Ativar o som e assistir do início">
+        <span class="ico">🔊</span>
+        <span class="pill">SEU VÍDEO JÁ COMEÇOU<br>Clique para ouvir</span>
+      </button>
+      <div class="vbar" id="vbar"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -501,6 +510,15 @@ let stock=CONFIG.STOCK_START;
 function setStock(){ document.getElementById('stockBar').style.width=stock+'%'; document.getElementById('stockPct').textContent=stock+'% vendidas'; }
 setStock();
 setInterval(()=>{ if(stock<CONFIG.STOCK_MAX){ stock++; setStock(); } }, 45000);
+
+/* ---------- VSL: autoplay mudo + "clique para ouvir" ---------- */
+const v=document.getElementById('vsl'), un=document.getElementById('unmute'), bar=document.getElementById('vbar');
+un.addEventListener('click',()=>{
+  v.loop=false; v.currentTime=0; v.muted=false; v.controls=false; v.play(); un.remove();
+  v.addEventListener('click',()=> v.paused ? v.play() : v.pause());
+});
+v.addEventListener('timeupdate',()=>{ if(!v.muted && v.duration){ bar.style.width=(v.currentTime/v.duration*100)+'%'; } });
+v.addEventListener('ended',()=>{ document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); });
 
 /* ---------- Barra fixa mobile aparece depois do hero ---------- */
 const st=document.getElementById('sticky'), offer=document.getElementById('oferta');
