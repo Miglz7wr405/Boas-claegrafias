@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<title>Método Rainha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@page{size:148mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#d4af37; --gold-lt:#f0d98a; --gold-dk:#8d6f22;
+  --ink:#141210; --soft:#5b5347; --line:#ddd3bd;
+  --cream:#fdfaf3; --red:#b8102f;
+}
+body{font-family:Inter,sans-serif;color:var(--ink);background:var(--cream);
+  font-size:10.2pt;line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{width:148mm;height:210mm;padding:17mm 15mm 15mm;page-break-after:always;
+  position:relative;overflow:hidden;background:var(--cream)}
+.page:last-child{page-break-after:auto}
+h1,h2,h3,h4{font-family:"Playfair Display",serif;line-height:1.18}
+p{margin-bottom:8px;text-align:justify;hyphens:auto}
+strong{font-weight:700}
+em{font-style:italic}
+.g{color:var(--gold-dk)}
+
+/* ---------- capa ---------- */
+.cover{background:#0a0a0a;color:#f7f2e6;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:20mm 14mm}
+.cover:before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 18%,rgba(212,175,55,.22),transparent 62%)}
+.cover>*{position:relative}
+.cover .crown{font-size:34pt;color:var(--gold);line-height:1;margin-bottom:6mm}
+.cover .pre{font-size:7.6pt;letter-spacing:4.5px;color:var(--gold);font-weight:800;
+  text-transform:uppercase;margin-bottom:5mm}
+.cover h1{font-size:42pt;color:#fff;letter-spacing:.5px}
+.cover h1 .l2{display:block;font-style:italic;color:var(--gold)}
+.cover .rule{width:34mm;height:2px;background:var(--gold);margin:6mm auto}
+.cover .sub{font-size:11pt;color:#cfc6b4;max-width:100mm;line-height:1.5}
+.cover .foot{position:absolute;bottom:13mm;left:0;right:0;font-size:7.4pt;
+  letter-spacing:3px;color:#8a8070;text-transform:uppercase}
+
+/* ---------- aviso ---------- */
+.warn-pg{background:#0a0a0a;color:#f0ebe0;display:flex;flex-direction:column;justify-content:center}
+.warn-pg h2{color:var(--gold);font-size:20pt;margin-bottom:7mm}
+.warn-pg p{color:#cfc6b4;font-size:10pt}
+.warn-pg .box{border-left:2px solid var(--gold);padding-left:5mm;margin-top:7mm}
+
+/* ---------- abertura de módulo ---------- */
+.open{display:flex;flex-direction:column;justify-content:center;
+  border-top:none;background:linear-gradient(170deg,#fbf6ea,var(--cream) 55%)}
+.open .num{font-family:"Playfair Display",serif;font-size:66pt;color:var(--gold);
+  opacity:.42;line-height:.85}
+.open .kick{font-size:7.4pt;letter-spacing:3.6px;font-weight:800;color:var(--gold-dk);
+  text-transform:uppercase;margin:4mm 0 2mm}
+.open h2{font-size:27pt;margin-bottom:5mm}
+.open .lead{font-size:11.4pt;font-style:italic;color:var(--soft);border-left:2px solid var(--gold);
+  padding-left:5mm;line-height:1.5}
+
+/* ---------- conteúdo ---------- */
+h3{font-size:14pt;margin:7mm 0 3mm;color:var(--ink)}
+h3:first-child{margin-top:0}
+h4{font-size:10.6pt;margin:5mm 0 2mm;font-family:Inter;font-weight:800;
+  letter-spacing:.3px;color:var(--gold-dk);text-transform:uppercase;font-size:8.4pt}
+ul,ol{margin:0 0 8px 5mm}
+li{margin-bottom:4px}
+.tick{list-style:none;margin-left:0}
+.tick li{padding-left:7mm;position:relative}
+.tick li:before{content:"\2713";position:absolute;left:0;color:var(--gold-dk);font-weight:900}
+.cross{list-style:none;margin-left:0}
+.cross li{padding-left:7mm;position:relative}
+.cross li:before{content:"\2715";position:absolute;left:0;color:var(--red);font-weight:900}
+
+.pull{border-left:3px solid var(--gold);background:#f7efdc;padding:4mm 5mm;margin:5mm 0;
+  font-family:"Playfair Display",serif;font-size:12pt;font-style:italic;line-height:1.42}
+.alert{border:1px solid var(--red);background:#fdf0f2;padding:4mm 5mm;margin:5mm 0;border-radius:2mm}
+.alert b{color:var(--red)}
+.alert p{margin:0;font-size:9.4pt}
+.task{border:1px dashed var(--gold-dk);background:#fbf4e3;padding:4mm 5mm;margin:5mm 0;border-radius:2mm}
+.task h4{margin-top:0}
+.task p,.task li{font-size:9.4pt}
+.msg{background:#fff;border:1px solid var(--line);border-radius:2mm;padding:2.3mm 3.4mm;margin-bottom:2.2mm}
+.msg .lbl{font-size:7.4pt;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--gold-dk);display:block;margin-bottom:1.5mm}
+.msg p{margin:0;font-size:9.4pt;font-style:italic;text-align:left;line-height:1.45}
+
+table{width:100%;border-collapse:collapse;margin:4mm 0;font-size:9pt}
+th{background:#0a0a0a;color:var(--gold);text-align:left;padding:2.4mm 3mm;
+  font-size:7.8pt;letter-spacing:1.2px;text-transform:uppercase;font-weight:800}
+td{border-bottom:1px solid var(--line);padding:2.4mm 3mm;vertical-align:top}
+td:first-child{font-weight:800;color:var(--gold-dk);white-space:nowrap;width:22mm}
+
+.toc{list-style:none;margin:0}
+.toc li{display:flex;align-items:baseline;gap:3mm;padding:1.9mm 0;border-bottom:1px solid var(--line)}
+.toc .n{font-family:"Playfair Display",serif;color:var(--gold);font-size:12pt;width:9mm;flex:0 0 9mm}
+.toc .t{flex:1;font-weight:600}
+.toc .d{font-size:8pt;color:var(--soft);font-weight:400;display:block}
+
+.pn{position:absolute;bottom:8mm;left:0;right:0;text-align:center;
+  font-size:7.6pt;color:#a79c86;letter-spacing:2.6px}
+.hdr{position:absolute;top:8mm;left:15mm;right:15mm;font-size:7pt;letter-spacing:2.6px;
+  text-transform:uppercase;color:#b3a894;border-bottom:1px solid var(--line);padding-bottom:1.6mm}
+
+.final{background:#0a0a0a;color:#f0ebe0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.final h2{color:var(--gold);font-size:24pt;margin-bottom:6mm}
+.final p{color:#cfc6b4;text-align:center}
+.final .crown{font-size:26pt;color:var(--gold);margin-bottom:5mm}
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<section class="page cover">
+  <div class="crown">&#9819;</div>
+  <div class="pre">Método digital &middot; Edição Moçambique</div>
+  <h1>Método<span class="l2">Rainha</span></h1>
+  <div class="rule"></div>
+  <p class="sub">O truque mental proibido que faz ele parar, olhar para trás<br>e voltar a correr atrás de si.</p>
+  <div class="foot">Leia sozinha</div>
+</section>
+
+<!-- ============ AVISO ============ -->
+<section class="page warn-pg">
+  <h2>Antes de virar esta página</h2>
+  <p>Este material não é um livro de autoajuda. Não vai encontrar aqui frases bonitas para colar no espelho.</p>
+  <p>O que vai encontrar é o funcionamento real da cabeça de um homem quando o interesse cai — e o que fazer com essa informação.</p>
+  <div class="box">
+    <p><strong style="color:#fff">Três avisos sérios.</strong></p>
+    <p><strong style="color:var(--gold)">Um.</strong> Isto é sobre si. Nada aqui funciona se a senhora não mudar primeiro. A postura vem antes da técnica — sempre.</p>
+    <p><strong style="color:var(--gold)">Dois.</strong> Ninguém controla outra pessoa. Este método aumenta muito as suas hipóteses. Não as garante. Quem lhe prometer garantia está a mentir-lhe.</p>
+    <p><strong style="color:var(--gold)">Três.</strong> Há relações que não se devem recuperar. O Módulo 7 diz quais. Leia-o antes de aplicar o resto.</p>
+  </div>
+</section>
+
+<!-- ============ ÍNDICE ============ -->
+<section class="page">
+  <div class="hdr">Método Rainha</div>
+  <h3 style="font-size:19pt;margin-bottom:5mm">O que está aqui dentro</h3>
+  <ul class="toc">
+    <li><span class="n">01</span><span class="t">Por que é que ele esfriou<span class="d">A falha que você não sabia que tinha activado</span></span></li>
+    <li><span class="n">02</span><span class="t">O Silêncio Estratégico<span class="d">21 dias que mudam a posição dos dois</span></span></li>
+    <li><span class="n">03</span><span class="t">A Mensagem que Reacende<span class="d">Como reabrir a porta sem a arrombar</span></span></li>
+    <li><span class="n">04</span><span class="t">Efeito Nostalgia<span class="d">Trazer de volta o homem da primeira fase</span></span></li>
+    <li><span class="n">05</span><span class="t">Postura de Rainha<span class="d">O que segura tudo o resto</span></span></li>
+    <li><span class="n">06</span><span class="t">O Reencontro<span class="d">O encontro que decide</span></span></li>
+    <li><span class="n">07</span><span class="t">Quando fechar a porta<span class="d">As situações em que não se volta atrás</span></span></li>
+    <li><span class="n">B1</span><span class="t">50 Mensagens Prontas<span class="d">Para cada situação, texto para copiar</span></span></li>
+    <li><span class="n">B2</span><span class="t">Ele Bloqueou-me<span class="d">O que fazer e o que nunca fazer</span></span></li>
+    <li><span class="n">B3</span><span class="t">7 Dias de Autoestima<span class="d">Um exercício por dia</span></span></li>
+    <li><span class="n">&#9733;</span><span class="t">O Plano de 21 Dias<span class="d">Tudo num só quadro</span></span></li>
+  </ul>
+  <div class="pn">3</div>
+</section>
+
+<!-- ============ MÓDULO 1 ============ -->
+<section class="page open">
+  <div class="num">01</div>
+  <div class="kick">Módulo um</div>
+  <h2>Por que é que<br>ele esfriou</h2>
+  <p class="lead">Não foi porque apareceu outra mais bonita. Foi porque, a certa altura, você deixou de ser uma pergunta e passou a ser uma resposta.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">01 &middot; Por que é que ele esfriou</div>
+  <h3>A verdade incómoda</h3>
+  <p>No princípio, ele não sabia se a tinha. Mandava mensagem e ficava à espera. Convidava e não sabia se a senhora dizia que sim. Cada resposta sua era uma pequena vitória para ele.</p>
+  <p>O cérebro humano não liberta prazer quando recebe. Liberta quando <em>não sabe se vai receber</em>. É por isso que o telemóvel vicia, é por isso que o jogo vicia, é por isso que a primeira fase de uma relação vicia.</p>
+  <p>Chama-se <strong>recompensa imprevisível</strong>. É uma falha de fábrica do cérebro, e é real — não é superstição nem conversa de novela.</p>
+  <div class="pull">O homem não se apaixona pelo que tem.<br>Apaixona-se pelo que ainda está a conquistar.</div>
+  <p>Depois a senhora ficou disponível. Respondia em segundos. Dizia sempre que sim. Explicava-se. Perguntava onde ele estava. E, sem perceber, desligou a única coisa que mantinha aquele mecanismo a trabalhar: a incerteza.</p>
+  <p>Ele não deixou de gostar. Ele deixou de <em>sentir</em>. É diferente, e é exactamente isso que dá para reverter.</p>
+  <div class="pn">5</div>
+</section>
+
+<section class="page">
+  <div class="hdr">01 &middot; Por que é que ele esfriou</div>
+  <h3>Os três erros que aceleram tudo</h3>
+  <h4>Erro 1 — Perseguir</h4>
+  <p>Mandar mensagem atrás de mensagem. Ligar e desligar. Ver o estado dele de dez em dez minutos. Cada tentativa sua diz-lhe a mesma frase sem palavras: <em>"não precisas de fazer nada, eu estou cá de qualquer maneira"</em>.</p>
+  <h4>Erro 2 — Cobrar</h4>
+  <p>"Porque é que não respondeste?" "Já não gostas de mim?" "Eu mereço isto?" A cobrança transforma-a na pessoa que ele tem de gerir. E ninguém deseja aquilo que tem de gerir.</p>
+  <h4>Erro 3 — Justificar-se</h4>
+  <p>Explicar vinte vezes, pedir desculpa por coisas que nem fez, prometer mudar. Quem se justifica demais está a dizer que está em posição inferior. E ninguém deseja quem está por baixo.</p>
+  <div class="alert">
+    <p><b>Atenção.</b> Nenhum destes três erros faz de si uma má mulher. Fazem de si uma mulher apaixonada que ninguém ensinou. É o que vamos corrigir.</p>
+  </div>
+  <div class="task">
+    <h4>Exercício &mdash; o espelho frio</h4>
+    <p>Abra a conversa dos dois no telemóvel. Olhe para as últimas 20 mensagens e conte:</p>
+    <ul>
+      <li>Quantas começou a senhora? Quantas começou ele?</li>
+      <li>Quem escreve parágrafos e quem escreve três palavras?</li>
+      <li>Quantas vezes perguntou algo sobre a relação?</li>
+    </ul>
+    <p>Escreva os três números num papel. Esses números são o diagnóstico. Não se castigue por eles — só precisa de os ver.</p>
+  </div>
+  <div class="pn">6</div>
+</section>
+
+<!-- ============ MÓDULO 2 ============ -->
+<section class="page open">
+  <div class="num">02</div>
+  <div class="kick">Módulo dois</div>
+  <h2>O Silêncio<br>Estratégico</h2>
+  <p class="lead">Não é castigo. Não é jogo de quem aguenta mais. É tirar o seu nome da lista de certezas dele.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">02 &middot; O Silêncio Estratégico</div>
+  <h3>O que é — e o que não é</h3>
+  <p>Durante 21 dias, a senhora desaparece. Não com drama, não com aviso, não com um último texto a dizer que vai desaparecer. Simplesmente deixa de estar disponível.</p>
+  <div class="pull">Quem avisa que vai sumir, não sumiu.<br>Só pediu atenção de outra forma.</div>
+  <h4>Porquê 21 dias</h4>
+  <p>Menos de duas semanas não chega: ele ainda está confortável e nem repara. Mais de um mês começa a parecer definitivo e ele arruma a situação na cabeça. Três semanas é o ponto em que a ausência já incomoda mas a porta ainda está aberta.</p>
+  <h3>As regras</h3>
+  <ul class="cross">
+    <li>Não manda mensagem. Nem "bom dia". Nem emoji.</li>
+    <li>Não liga. Não devolve chamada perdida no próprio dia.</li>
+    <li>Não vê os estados dele de hora a hora.</li>
+    <li>Não pergunta dele às amigas, à prima, ao primo.</li>
+    <li>Não põe indirectas. A indirecta é uma mensagem com vergonha de si própria.</li>
+    <li>Não aparece onde sabe que ele vai estar.</li>
+  </ul>
+  <ul class="tick">
+    <li>Continua a sua vida, e deixa que se veja que continua.</li>
+    <li>Trabalha, estuda, sai com as suas, trata de si.</li>
+    <li>Publica pouco, mas publica bem. Vida, não lamento.</li>
+  </ul>
+  <div class="pn">8</div>
+</section>
+
+<section class="page">
+  <div class="hdr">02 &middot; O Silêncio Estratégico</div>
+  <h3>O que acontece na cabeça dele</h3>
+  <table>
+    <tr><th>Período</th><th>O que ele sente</th></tr>
+    <tr><td>Dias 1&ndash;4</td><td>Alívio. Finalmente sossego. Esta fase assusta-a a si, mas é obrigatória.</td></tr>
+    <tr><td>Dias 5&ndash;10</td><td>Estranheza. O automatismo falha. A senhora era uma notificação diária e deixou de ser.</td></tr>
+    <tr><td>Dias 11&ndash;16</td><td>Curiosidade. "O que é que ela está a fazer?" Começa a ver os seus estados sem interagir.</td></tr>
+    <tr><td>Dias 17&ndash;21</td><td>Incómodo. O ego dele não aceita ter sido arrumado. É aqui que a maioria aparece.</td></tr>
+  </table>
+  <h3>E se ele escrever durante os 21 dias?</h3>
+  <p>Óptimo sinal — e é aqui que quase toda a gente estraga tudo. Não responda em dois minutos com três parágrafos.</p>
+  <ul>
+    <li><strong>Mensagem solta ("oi", "tudo bem?")</strong> &mdash; espere 4 a 8 horas. Responda curto e simpático. Não faça perguntas. Encerre.</li>
+    <li><strong>Ele insiste no mesmo dia</strong> &mdash; responda uma segunda vez, igualmente curto, e deixe a última palavra com ele.</li>
+    <li><strong>Ele chama para sair antes do dia 21</strong> &mdash; aceite, mas não no dia que ele propôs. "Nesse dia não dá. Sexta consigo."</li>
+    <li><strong>Ele pergunta porque sumiu</strong> &mdash; nunca explique a estratégia. "Andei ocupada, tem corrido tudo bem."</li>
+  </ul>
+  <div class="alert">
+    <p><b>O erro fatal.</b> Chegar ao dia 19, não aguentar e mandar mensagem. Se isso acontecer, o contador volta a zero e da próxima vez custa o dobro. Se sentir que vai ceder, apague a conversa do ecrã inicial e dê o telemóvel a uma amiga por uma noite.</p>
+  </div>
+  <div class="pn">9</div>
+</section>
+
+<!-- ============ MÓDULO 3 ============ -->
+<section class="page open">
+  <div class="num">03</div>
+  <div class="kick">Módulo três</div>
+  <h2>A Mensagem<br>que Reacende</h2>
+  <p class="lead">Uma porta abre-se devagar. Quem a arromba, encontra a casa vazia.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">03 &middot; A Mensagem que Reacende</div>
+  <h3>Quando enviar</h3>
+  <p>Dia 21 ou depois. Nunca antes. E nunca a seguir a uma noite má, nem às duas da manhã, nem depois de ver uma fotografia dele com outra.</p>
+  <p>Melhor hora: entre as 11h e as 13h, ou entre as 18h e as 20h. São alturas em que ele está acordado, desocupado e de bom humor.</p>
+  <h3>A anatomia da mensagem</h3>
+  <ul class="tick">
+    <li><strong>Curta.</strong> Uma ou duas linhas. Mais do que isso é ansiedade a escrever.</li>
+    <li><strong>Leve.</strong> Nada pesado, nada emocional.</li>
+    <li><strong>Específica.</strong> Uma coisa concreta que só os dois percebem.</li>
+    <li><strong>Sem pergunta sobre a relação.</strong> Zero. Nem de raspão.</li>
+    <li><strong>Sem "saudades".</strong> Essa palavra entrega tudo e não deixa nada por descobrir.</li>
+    <li><strong>Sem cobrança disfarçada.</strong> "Já nem te lembras de mim" não é leve, é factura.</li>
+  </ul>
+  <h3>Três modelos que funcionam</h3>
+  <div class="msg"><span class="lbl">Modelo 1 &mdash; a memória casual</span><p>"Passei agora no [sítio] e lembrei-me daquele dia que tu quase caíste a rir. &#128514;"</p></div>
+  <div class="msg"><span class="lbl">Modelo 2 &mdash; o achado</span><p>"Encontrei uma coisa aqui que é tua. Nada de urgente, só avisar."</p></div>
+  <div class="msg"><span class="lbl">Modelo 3 &mdash; o gatilho dele</span><p>"Vi uma coisa hoje sobre [assunto que só ele gosta] e pensei logo em ti. Depois conto."</p></div>
+  <p>Repare no que estes três têm em comum: não pedem nada, não cobram nada, e todos deixam um fio solto que convida a continuar.</p>
+  <div class="pn">11</div>
+</section>
+
+<section class="page">
+  <div class="hdr">03 &middot; A Mensagem que Reacende</div>
+  <h3>A regra das 48 horas</h3>
+  <p>Depois de enviar, <strong>pouse o telemóvel</strong>. Não fica a ver se ele viu. Não manda segunda mensagem. Não apaga e volta a enviar.</p>
+  <table>
+    <tr><th>Resposta dele</th><th>O que fazer</th></tr>
+    <tr><td>Responde logo e puxa conversa</td><td>Converse 10 a 15 minutos e encerre primeiro, de forma simpática: "Tenho de ir. Falamos."</td></tr>
+    <tr><td>Responde curto e seco</td><td>Responda uma vez, igualmente curto, e pare. Volte a aparecer daí a 5 a 7 dias.</td></tr>
+    <tr><td>Não responde em 48h</td><td>Nada. Silêncio outra vez, mais 10 dias. Depois uma única tentativa, modelo diferente.</td></tr>
+    <tr><td>Não responde à segunda</td><td>Pare. Ele está a dizer-lhe uma coisa. Vá para o Módulo 7.</td></tr>
+  </table>
+  <div class="pull">Encerrar primeiro é a jogada mais subestimada de todas.<br>Deixa-o com vontade, não com saturação.</div>
+  <div class="task">
+    <h4>Exercício &mdash; escrever antes de precisar</h4>
+    <p>Escreva hoje as suas três mensagens, uma de cada modelo, com as referências reais da vossa história. Guarde-as. No dia 21 vai estar nervosa e não vai pensar bem — vai agradecer a si própria por já estarem prontas.</p>
+  </div>
+  <div class="pn">12</div>
+</section>
+
+<!-- ============ MÓDULO 4 ============ -->
+<section class="page open">
+  <div class="num">04</div>
+  <div class="kick">Módulo quatro</div>
+  <h2>Efeito<br>Nostalgia</h2>
+  <p class="lead">A memória é preguiçosa e guarda o que lhe derem a rever. Dê-lhe a melhor fase.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">04 &middot; Efeito Nostalgia</div>
+  <h3>Porque é que isto funciona</h3>
+  <p>Quando uma relação arrefece, o homem arruma-a numa gaveta chamada "aquilo correu mal". Fica lá tudo misturado: as discussões, o fim, o aborrecimento.</p>
+  <p>O que a senhora vai fazer é abrir outra gaveta — a do princípio. E deixá-la aberta.</p>
+  <p>Não se faz isto com um discurso. Faz-se com pormenores pequenos, atirados a espaços, sem comentário nenhum por trás.</p>
+  <h3>Os materiais</h3>
+  <ul class="tick">
+    <li>Um sítio onde foram juntos.</li>
+    <li>Uma música que tocava nessa altura.</li>
+    <li>Uma piada interna, uma palavra que só os dois usavam.</li>
+    <li>Uma comida, um prato, um restaurante.</li>
+    <li>Um disparate que correu mal e de que ainda se riem.</li>
+  </ul>
+  <h3>A escada &mdash; subir um degrau de cada vez</h3>
+  <table>
+    <tr><th>Degrau</th><th>O que fazer</th></tr>
+    <tr><td>1</td><td>Uma memória solta por mensagem. Sem pergunta.</td></tr>
+    <tr><td>2</td><td>Uma piada interna. O objectivo é só fazê-lo rir.</td></tr>
+    <tr><td>3</td><td>Uma história curta do dia dela em que ele aparece de passagem.</td></tr>
+    <tr><td>4</td><td>Um áudio curto. A voz faz o que o texto não faz.</td></tr>
+    <tr><td>5</td><td>Uma chamada breve &mdash; se ele a propuser.</td></tr>
+    <tr><td>6</td><td>O encontro. Módulo 6.</td></tr>
+  </table>
+  <div class="alert">
+    <p><b>Nunca</b> misture nostalgia com a conversa do fim. Se ele trouxer o assunto "o que correu mal", ouça, diga uma frase curta e madura, e mude de tema. A senhora está a abrir a gaveta boa — não a fechar outra vez.</p>
+  </div>
+  <div class="pn">14</div>
+</section>
+
+<!-- ============ MÓDULO 5 ============ -->
+<section class="page open">
+  <div class="num">05</div>
+  <div class="kick">Módulo cinco</div>
+  <h2>Postura<br>de Rainha</h2>
+  <p class="lead">Técnica sem postura dura três dias. A postura é a casa; as técnicas são só os móveis.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">05 &middot; Postura de Rainha</div>
+  <p>Este é o módulo que segura todos os outros. Pode aplicar o silêncio na perfeição e escrever a mensagem perfeita — se na primeira conversa voltar a ser a mulher que implora, perde tudo em dez minutos.</p>
+  <div class="pull">Valor não se declara. Demonstra-se.<br>Quem precisa de dizer que vale, já não está a valer.</div>
+  <h3>As sete regras</h3>
+  <h4>1. Não esteja sempre disponível</h4>
+  <p>Nem para responder, nem para sair, nem para ouvir. Não por jogo: porque tem efectivamente mais coisas na vida. Se não tem, arranje — e é esse o verdadeiro trabalho.</p>
+  <h4>2. Responda ao nível dele</h4>
+  <p>Ele escreve três palavras, a senhora escreve três palavras. Ele demora quatro horas, a senhora não responde em quatro segundos. Isto não é vingança, é equilíbrio.</p>
+  <h4>3. Pare de explicar</h4>
+  <p>"Não posso nesse dia." Ponto. Sem romance, sem justificação de três linhas. A mulher que não se explica é a mulher que não deve nada a ninguém.</p>
+  <h4>4. Nunca o compare com outros</h4>
+  <p>Nem para o provocar. Dá-lhe a certeza de que a senhora está a pensar nele o tempo todo.</p>
+  <h4>5. Tenha uma vida que não dependa dele</h4>
+  <p>Trabalho, estudo, negócio, amigas, igreja, ginásio, o que for seu. Isto é o que produz segurança verdadeira — e a segurança verdadeira ouve-se na voz.</p>
+  <div class="pn">16</div>
+</section>
+
+<section class="page">
+  <div class="hdr">05 &middot; Postura de Rainha</div>
+  <h4>6. Não ameace ir embora</h4>
+  <p>Quem vai, vai. Quem avisa, fica. Cada ameaça não cumprida tira-lhe um bocado de credibilidade, até não restar nenhuma.</p>
+  <h4>7. Aceite "não" com elegância</h4>
+  <p>Se ele recusar um convite, a resposta é "sem problema". Nada mais. A reacção calma vale mais do que mil mensagens.</p>
+  <h3>Redes sociais &mdash; o que publicar</h3>
+  <ul class="tick">
+    <li>A senhora bem arranjada, em sítios normais, com cara de quem está bem.</li>
+    <li>Pequenas conquistas: trabalho, curso, negócio, viagem curta.</li>
+    <li>Com as amigas, a rir. Gente feliz atrai; gente a sofrer afasta.</li>
+    <li>Pouca frequência. Duas ou três vezes por semana chega.</li>
+  </ul>
+  <ul class="cross">
+    <li>Frases de desamor, versículos de mágoa, músicas tristes.</li>
+    <li>Indirectas. Toda a gente percebe, incluindo ele &mdash; e dá-lhe poder.</li>
+    <li>Fotografias com outro homem só para o provocar. Sai sempre mal.</li>
+    <li>Publicar de hora a hora. Parece quem está à espera.</li>
+  </ul>
+  <div class="task">
+    <h4>Exercício &mdash; a lista dos três</h4>
+    <p>Escreva três coisas que vai fazer nas próximas três semanas que não têm nada a ver com ele. Uma do corpo, uma do dinheiro, uma do prazer. Marque-as no calendário com dia e hora. Não são um extra do método: <strong>são o método</strong>.</p>
+  </div>
+  <div class="pn">17</div>
+</section>
+
+<!-- ============ MÓDULO 6 ============ -->
+<section class="page open">
+  <div class="num">06</div>
+  <div class="kick">Módulo seis</div>
+  <h2>O<br>Reencontro</h2>
+  <p class="lead">Três semanas de trabalho podem ganhar-se ou perder-se em noventa minutos. Chegue preparada.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">06 &middot; O Reencontro</div>
+  <h3>Quando aceitar</h3>
+  <p>Quando for ele a propor. Se for a senhora a propor, espere pelo menos duas boas conversas antes — e proponha uma coisa pequena e concreta, nunca "temos de conversar".</p>
+  <div class="pull">"Temos de conversar" é a frase que mata mais reconciliações em Moçambique.<br>Ninguém quer ir a um julgamento.</div>
+  <h3>As regras do encontro</h3>
+  <table>
+    <tr><td>Onde</td><td>Público, movimentado, neutro. Café, esplanada. Nunca em casa de nenhum dos dois &mdash; nessa fase, casa resolve uma noite e estraga um mês.</td></tr>
+    <tr><td>Quando</td><td>De dia ou início de noite. Nunca de madrugada.</td></tr>
+    <tr><td>Quanto tempo</td><td>60 a 90 minutos. Tenha um motivo real para sair a seguir.</td></tr>
+    <tr><td>Como chega</td><td>Pelos seus meios. Não peça boleia. Independência vê-se nos detalhes.</td></tr>
+    <tr><td>Como sai</td><td>Primeiro. Sempre. Saia enquanto ainda está bom.</td></tr>
+  </table>
+  <h3>O que não se fala</h3>
+  <ul class="cross">
+    <li>O fim, de quem foi a culpa, quem fez o quê.</li>
+    <li>As outras. Nem uma pergunta.</li>
+    <li>"O que é que nós somos?" &mdash; nesta fase, não.</li>
+    <li>Os 21 dias. Não existiram.</li>
+    <li>Planos de futuro, casa, casamento, filhos.</li>
+  </ul>
+  <div class="pn">19</div>
+</section>
+
+<section class="page">
+  <div class="hdr">06 &middot; O Reencontro</div>
+  <h3>O que se fala</h3>
+  <p>Coisas leves e verdadeiras: o que tem andado a fazer, uma história engraçada, um projecto seu, uma memória boa dos dois. Faça perguntas sobre ele e ouça de verdade — ouvir bem é das coisas mais raras e mais poderosas que existem.</p>
+  <h3>O contacto físico</h3>
+  <p>Deixe-o vir dele. Um abraço à chegada e à saída, e nada mais por sua iniciativa. Se ele aproximar e a senhora quiser, tudo bem — mas não transforme o primeiro reencontro em noite. Em quase todos os casos, essa pressa custa caro: ele reconquista o acesso sem ter reconquistado a posição.</p>
+  <h3>Depois do encontro</h3>
+  <ul class="tick">
+    <li><strong>24 horas de silêncio.</strong> Não mande "gostei muito de te ver". Deixe-o ficar com aquilo na cabeça.</li>
+    <li>Se for ele a escrever primeiro, responda bem, com calma, sem euforia.</li>
+    <li>Marque o segundo encontro só daí a uma semana. Ritmo lento mantém o valor alto.</li>
+  </ul>
+  <h3>Quando ele trouxer a conversa séria</h3>
+  <p>E vai trazer, se tudo correr bem. Aí sim, fale — com clareza e sem drama. Diga o que quer, diga o que não aceita outra vez, e dê-lhe espaço para responder. Não é uma lista de exigências, é uma posição.</p>
+  <div class="pull">A senhora não está a pedir que ele volte.<br>Está a decidir se o deixa voltar.</div>
+  <div class="pn">20</div>
+</section>
+
+<!-- ============ MÓDULO 7 ============ -->
+<section class="page open">
+  <div class="num">07</div>
+  <div class="kick">Módulo sete</div>
+  <h2>Quando<br>fechar a porta</h2>
+  <p class="lead">O módulo que nenhum curso de reconquista tem coragem de escrever.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">07 &middot; Quando fechar a porta</div>
+  <p>Este método serve para recuperar uma relação que arrefeceu. Não serve — e não deve ser usado — para voltar a entrar numa casa a arder.</p>
+  <h3>Não aplique nada deste livro se</h3>
+  <ul class="cross">
+    <li><strong>Houve violência.</strong> Física, sexual ou psicológica. Uma vez é padrão, não é acidente. Aqui não há técnica nenhuma: há que sair e pedir ajuda.</li>
+    <li><strong>Ele humilha-a à frente dos outros</strong> ou em privado, de forma repetida.</li>
+    <li><strong>Controla o seu dinheiro, o seu telemóvel, as suas amizades ou a sua roupa.</strong></li>
+    <li><strong>Traiu repetidamente</strong> e trata o assunto como se fosse problema da senhora.</li>
+    <li><strong>Tem uma dependência</strong> &mdash; álcool, droga, jogo &mdash; que recusa tratar.</li>
+    <li><strong>Já construiu vida com outra pessoa</strong> e está bem. Aí a sua dignidade vale mais do que o lugar que sobrou.</li>
+  </ul>
+  <div class="alert">
+    <p><b>Se está em perigo.</b> Em Moçambique pode procurar o Gabinete de Atendimento à Família e Menores Vítimas de Violência, em qualquer esquadra da PRM, e a Linha Fala Criança / linhas de apoio à mulher. Fale com alguém de confiança hoje, não amanhã. Nenhum livro substitui isso.</p>
+  </div>
+  <div class="pn">22</div>
+</section>
+
+<section class="page">
+  <div class="hdr">07 &middot; Quando fechar a porta</div>
+  <h3>E se ele simplesmente não voltar?</h3>
+  <p>Acontece. Às vezes a pessoa seguiu em frente e não há técnica no mundo que mude isso.</p>
+  <p>Mas repare numa coisa: se fez os 21 dias, se cumpriu a lista dos três, se parou de implorar e recuperou a sua posição — a senhora não perdeu nada. Ficou com uma mulher inteira nas mãos. E essa mulher vai ser desejada, com ele ou sem ele.</p>
+  <div class="pull">O objectivo nunca foi ele voltar.<br>O objectivo foi a senhora voltar a si.</div>
+  <div class="pn">23</div>
+</section>
+
+<!-- ============ BÓNUS 1 ============ -->
+<section class="page open">
+  <div class="num">B1</div>
+  <div class="kick">Bónus um</div>
+  <h2>50 Mensagens<br>Prontas</h2>
+  <p class="lead">Copie, adapte com os nomes e as referências dos dois, e envie. Nunca duas no mesmo dia.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">B1 &middot; 50 Mensagens Prontas</div>
+  <h4>Reabrir depois do silêncio &mdash; 1 a 5</h4>
+  <div class="msg"><p>1. "Passei agora no [sítio] e lembrei-me de ti. &#128578;"</p></div>
+  <div class="msg"><p>2. "Encontrei uma coisa tua aqui. Nada urgente."</p></div>
+  <div class="msg"><p>3. "Tocou [música] no rádio e dei comigo a rir sozinha."</p></div>
+  <div class="msg"><p>4. "Vi hoje uma coisa de [assunto dele] que tu ias adorar."</p></div>
+  <div class="msg"><p>5. "Como é que foi [aquilo que ele andava a tratar]? Lembrei-me agora."</p></div>
+  <h4>Ele respondeu frio &mdash; 6 a 10</h4>
+  <div class="msg"><p>6. "Fixe. Bom trabalho então. &#128077;"</p></div>
+  <div class="msg"><p>7. "Boa. Vai correr bem."</p></div>
+  <div class="msg"><p>8. "Ah está bem. Depois falamos."</p></div>
+  <div class="msg"><p>9. "Percebi. Abraço."</p></div>
+  <div class="msg"><p>10. "Tudo bem. Tenho de ir, falamos."</p></div>
+  <h4>Manter o fogo sem pressionar &mdash; 11 a 16</h4>
+  <div class="msg"><p>11. "Hoje aconteceu-me uma coisa que só tu ias perceber. &#128514;"</p></div>
+  <div class="msg"><p>12. "Juro que ainda não aprendi a fazer [aquilo que ele fazia]."</p></div>
+  <div class="msg"><p>13. "O teu nome saiu numa conversa hoje. Só isso. &#128521;"</p></div>
+  <div class="msg"><p>14. "Lembras-te de [episódio]? Contei a uma amiga e ela não acreditou."</p></div>
+  <div class="msg"><p>15. "Acabei de passar no [restaurante]. Continua igual."</p></div>
+  <div class="msg"><p>16. "Pergunta rápida: aquele sítio chamava-se o quê mesmo?"</p></div>
+  <div class="pn">25</div>
+</section>
+
+<section class="page">
+  <div class="hdr">B1 &middot; 50 Mensagens Prontas</div>
+  <h4>Ele perguntou porque sumiu &mdash; 17 a 21</h4>
+  <div class="msg"><p>17. "Andei ocupada com umas coisas minhas. Tem corrido bem."</p></div>
+  <div class="msg"><p>18. "Precisei de arrumar a cabeça. Já estou melhor."</p></div>
+  <div class="msg"><p>19. "Entrei num ritmo novo, quase não dei por o tempo passar."</p></div>
+  <div class="msg"><p>20. "Nada de especial. A vida andou. E tu?"</p></div>
+  <div class="msg"><p>21. "Estava a precisar desse tempo. Valeu a pena."</p></div>
+  <h4>Ele chamou para sair &mdash; 22 a 26</h4>
+  <div class="msg"><p>22. "Nesse dia não dá. Sexta consigo."</p></div>
+  <div class="msg"><p>23. "Pode ser. Mas tem de ser cedo, tenho coisa a seguir."</p></div>
+  <div class="msg"><p>24. "Boa ideia. Onde estavas a pensar?"</p></div>
+  <div class="msg"><p>25. "Essa semana está cheia. Para a outra digo-te."</p></div>
+  <div class="msg"><p>26. "Aceito &mdash; mas só um café. &#128522;"</p></div>
+  <h4>Depois de um bom encontro &mdash; 27 a 30 <span style="font-weight:400;text-transform:none;letter-spacing:0">(só depois de 24h)</span></h4>
+  <div class="msg"><p>27. "Foi bom ontem. Sem drama, só bom."</p></div>
+  <div class="msg"><p>28. "Ainda me estou a rir daquilo que contaste."</p></div>
+  <div class="msg"><p>29. "Obrigada pelo café. Repetimos qualquer dia."</p></div>
+  <div class="msg"><p>30. "Cheguei bem. Boa semana para ti."</p></div>
+  <div class="pn">26</div>
+</section>
+
+<section class="page">
+  <div class="hdr">B1 &middot; 50 Mensagens Prontas</div>
+  <h4>Ele voltou a esfriar &mdash; 31 a 34</h4>
+  <div class="msg"><p>31. [Não responda nada durante 5 dias. O silêncio é a mensagem 31.]</p></div>
+  <div class="msg"><p>32. "Tudo bem por aí?" &mdash; e mais nada durante 48h.</p></div>
+  <div class="msg"><p>33. "Lembrei-me de ti hoje. Espero que esteja tudo bem."</p></div>
+  <div class="msg"><p>34. "Sei que andas ocupado. Quando puderes."</p></div>
+  <div class="pn">27</div>
+</section>
+
+<section class="page">
+  <div class="hdr">B1 &middot; 50 Mensagens Prontas</div>
+  <h4>Ele diz que está confuso &mdash; 35 a 38</h4>
+  <div class="msg"><p>35. "Percebo. Pensa com calma, não vou estar a pressionar."</p></div>
+  <div class="msg"><p>36. "Está tudo bem. Quando souberes, dizes."</p></div>
+  <div class="msg"><p>37. "Também não quero nada à pressa."</p></div>
+  <div class="msg"><p>38. "Sabes onde me encontrar. Boa noite."</p></div>
+  <h4>Ele pede desculpa &mdash; 39 a 42</h4>
+  <div class="msg"><p>39. "Agradeço teres dito isso. Significa alguma coisa."</p></div>
+  <div class="msg"><p>40. "Ouvi-te. Vamos com calma."</p></div>
+  <div class="msg"><p>41. "Acredito em ti. Mas agora é com o tempo."</p></div>
+  <div class="msg"><p>42. "Obrigada. Precisava de ouvir isso."</p></div>
+  <h4>Ele volta a falar das outras &mdash; 43 a 45</h4>
+  <div class="msg"><p>43. "Isso é contigo. Não preciso de saber."</p></div>
+  <div class="msg"><p>44. "Prefiro não falar disso."</p></div>
+  <div class="msg"><p>45. "Vamos mudar de assunto. Conta-me antes do [outro tema]."</p></div>
+  <div class="pn">28</div>
+</section>
+
+<section class="page">
+  <div class="hdr">B1 &middot; 50 Mensagens Prontas</div>
+  <h4>Fechar com classe &mdash; 46 a 50</h4>
+  <div class="msg"><p>46. "Tenho de ir. Falamos."</p></div>
+  <div class="msg"><p>47. "Vou dormir. Bom descanso. &#127769;"</p></div>
+  <div class="msg"><p>48. "Depois continuo, estou a sair."</p></div>
+  <div class="msg"><p>49. "Boa conversa. Até qualquer dia."</p></div>
+  <div class="msg"><p>50. "Fico por aqui hoje. Cuida-te."</p></div>
+  <div class="alert"><p><b>Regra de ouro.</b> Nunca mande duas mensagens seguidas sem resposta. Uma mensagem sem resposta é informação. Duas é um pedido.</p></div>
+  <div class="pn">29</div>
+</section>
+
+<!-- ============ BÓNUS 2 ============ -->
+<section class="page open">
+  <div class="num">B2</div>
+  <div class="kick">Bónus dois</div>
+  <h2>Ele<br>bloqueou-me</h2>
+  <p class="lead">O bloqueio não é o fim. Mas o que a maioria faz a seguir, esse sim, é.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">B2 &middot; Ele bloqueou-me</div>
+  <h3>O que um bloqueio quer dizer</h3>
+  <p>Raramente quer dizer indiferença. Quem é indiferente não precisa de bloquear — ignora e pronto.</p>
+  <p>O bloqueio quase sempre diz uma destas três coisas: <em>"não confio em mim para não responder"</em>, <em>"estou zangado e quero que doa"</em>, ou <em>"estou com outra pessoa e preciso de arrumar isto"</em>.</p>
+  <p>As duas primeiras são reversíveis. A terceira, às vezes.</p>
+  <h3>O que NUNCA fazer</h3>
+  <ul class="cross">
+    <li>Criar conta falsa para o ver ou falar com ele.</li>
+    <li>Escrever pelo número de uma amiga ou da irmã.</li>
+    <li>Mandar recado por terceiros.</li>
+    <li>Aparecer na casa, no trabalho ou no bairro dele.</li>
+    <li>Publicar indirectas sobre o bloqueio.</li>
+    <li>Escrever cartas enormes noutra rede onde ainda não bloqueou.</li>
+  </ul>
+  <p>Tudo isto tem o mesmo resultado: confirma-lhe que fez bem em bloquear, e transfere para si o papel de perseguidora. Além de poder deixar de ser só feio e passar a ser assédio.</p>
+  <div class="pull">Insistir num bloqueio é bater numa porta fechada<br>e chamar a isso amor.</div>
+  <div class="pn">31</div>
+</section>
+
+<section class="page">
+  <div class="hdr">B2 &middot; Ele bloqueou-me</div>
+  <h3>A regra dos 30 dias</h3>
+  <p>Um bloqueio não se levanta por insistência. Levanta-se por curiosidade — e a curiosidade precisa de tempo e de vazio.</p>
+  <ol>
+    <li><strong>Dia 0.</strong> Aceite. Não tente nada. Não verifique se continua bloqueada.</li>
+    <li><strong>Dias 1 a 30.</strong> Trabalhe em si. Os 7 dias de autoestima do próximo bónus, a lista dos três, a sua vida.</li>
+    <li><strong>Dia 30.</strong> Verifique uma vez, num canal onde não foi bloqueada. Se já desbloqueou, não escreva ainda. Espere mais 5 dias.</li>
+    <li><strong>Dia 35.</strong> Uma mensagem. Curta, leve, do Modelo 2 — o achado. Nada sobre o bloqueio.</li>
+    <li><strong>Sem resposta?</strong> Acabou. Fechou-se a porta pelo lado de lá, e a senhora tem mais que fazer.</li>
+  </ol>
+  <h3>Se foi a senhora que bloqueou</h3>
+  <p>Desbloqueie em silêncio. Não avise, não comente, não espere agradecimento. Só abra o canal e volte à sua vida.</p>
+  <div class="task">
+    <h4>A pergunta honesta</h4>
+    <p>Enquanto espera os 30 dias, responda a isto por escrito: <em>"Se ele desbloquear amanhã e voltar exactamente como era, eu fico feliz ou fico aliviada?"</em></p>
+    <p>Felicidade e alívio são coisas muito diferentes. Vale a pena saber qual das duas anda a perseguir.</p>
+  </div>
+  <div class="pn">32</div>
+</section>
+
+<!-- ============ BÓNUS 3 ============ -->
+<section class="page open">
+  <div class="num">B3</div>
+  <div class="kick">Bónus três</div>
+  <h2>7 Dias de<br>Autoestima</h2>
+  <p class="lead">Um exercício por dia, durante a primeira semana do silêncio. É curto. Não é fácil.</p>
+</section>
+
+<section class="page">
+  <div class="hdr">B3 &middot; 7 Dias de Autoestima</div>
+  <table>
+    <tr><th>Dia</th><th>Exercício</th></tr>
+    <tr><td>1</td><td><strong>A limpeza.</strong> Arquive a conversa dos dois. Tire a fotografia dele do ecrã. Guarde as prendas numa caixa, fora do quarto. Não deite nada fora &mdash; só tire da vista.</td></tr>
+    <tr><td>2</td><td><strong>A lista do que perdeu.</strong> Escreva cinco coisas que deixou de fazer por causa da relação. Escolha uma e faça-a esta semana.</td></tr>
+    <tr><td>3</td><td><strong>O corpo.</strong> 30 minutos de movimento. Caminhar serve. Não é para emagrecer &mdash; é para a cabeça perceber que o corpo é seu.</td></tr>
+    <tr><td>4</td><td><strong>A verdade dita alto.</strong> Ligue a uma amiga e conte o que aconteceu, sem embelezar e sem se culpar. Dizer em voz alta tira peso.</td></tr>
+    <tr><td>5</td><td><strong>O dinheiro.</strong> Faça uma coisa pela sua independência financeira: uma conta, uma poupança, um orçamento, uma ideia escrita. Mulher com dinheiro próprio negoceia de outra maneira.</td></tr>
+    <tr><td>6</td><td><strong>O espelho.</strong> Arranje-se como se fosse sair com alguém importante. Saia de casa assim, nem que seja para ir comprar pão. Repare em como anda de forma diferente.</td></tr>
+    <tr><td>7</td><td><strong>A carta que não se envia.</strong> Escreva-lhe tudo o que tem para dizer. Tudo mesmo. Depois dobre o papel e guarde. Nunca envie. A raiva precisa de sair &mdash; só não precisa de chegar.</td></tr>
+  </table>
+  <div class="pull">Ao sétimo dia a senhora não está curada.<br>Está de pé. É quanto basta para começar.</div>
+  <div class="pn">34</div>
+</section>
+
+<!-- ============ PLANO 21 DIAS ============ -->
+<section class="page">
+  <div class="hdr">O plano completo</div>
+  <h3 style="font-size:19pt">O Plano de 21 Dias</h3>
+  <p>Tudo o que este livro ensina, num quadro só. Cole no espelho.</p>
+  <table>
+    <tr><th>Dias</th><th>O que faz</th></tr>
+    <tr><td>1 &ndash; 7</td><td>Silêncio total. Os 7 Dias de Autoestima, um por dia. Marcar a lista dos três no calendário.</td></tr>
+    <tr><td>8 &ndash; 14</td><td>Silêncio. Começar a cumprir a lista dos três. Publicar duas vezes: vida, não lamento. Escrever as três mensagens e guardar.</td></tr>
+    <tr><td>15 &ndash; 20</td><td>Silêncio. Se ele escrever, responder curto e tarde, sem puxar conversa. Preparar a referência de nostalgia que vai usar.</td></tr>
+    <tr><td>21</td><td>A mensagem. Uma só. Depois pousar o telemóvel 48 horas.</td></tr>
+    <tr><td>22 &ndash; 28</td><td>Subir a escada da nostalgia, um degrau de cada vez. Encerrar sempre primeiro.</td></tr>
+    <tr><td>29 &ndash; 35</td><td>O reencontro, se ele propuser. 90 minutos. Sair primeiro. 24 horas de silêncio a seguir.</td></tr>
+    <tr><td>36 +</td><td>Ritmo lento. Postura de Rainha todos os dias. A conversa séria só quando for ele a trazê-la.</td></tr>
+  </table>
+  <div class="alert"><p><b>Se falhar um dia, não recomece do zero emocionalmente.</b> Volte ao ponto onde estava e continue. O método não exige perfeição &mdash; exige que não desista na primeira falha.</p></div>
+  <div class="pn">35</div>
+</section>
+
+<!-- ============ FECHO ============ -->
+<section class="page final">
+  <div class="crown">&#9819;</div>
+  <h2>Última página</h2>
+  <p>Se chegou aqui, já fez mais do que noventa por cento das mulheres que compram alguma coisa e nunca abrem.</p>
+  <p>Agora é simples, mas não é fácil: <strong style="color:var(--gold)">fecha este livro e começa o Dia 1 hoje</strong>. Não amanhã, não depois do fim-de-semana.</p>
+  <p style="margin-top:6mm">E lembre-se da única frase que precisa de levar daqui:</p>
+  <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:14pt;color:#fff;margin-top:4mm;line-height:1.4">
+    A mulher que não implora<br>é a mulher por quem se implora.</p>
+  <p style="margin-top:10mm;font-size:7.6pt;letter-spacing:2.6px;text-transform:uppercase;color:#8a8070">
+    Método Rainha</p>
+</section>
+
+</body>
+</html>
