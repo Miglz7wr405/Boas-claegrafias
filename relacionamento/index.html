@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método Rainha – Pare de implorar. Faça ele te valorizar outra vez.</title>
+<meta name="description" content="O método passo a passo para a mulher que quer recuperar o seu valor, mudar a postura e fazer ele voltar a correr atrás. Acesso imediato, M-Pesa ou e-Mola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MÉTODO RAINHA — configure o checkout no <script> no fim
+   IMAGENS: coloque os ficheiros na pasta relacionamento/assets/
+     assets/capa.jpg      → imagem principal (mulher negra elegante) 1080x1350
+     assets/prova-1.jpg   → foto secundária (opcional)
+   ========================================================= */
+:root{
+  --gold:#d4af37; --gold-lt:#f0d98a; --gold-dk:#a8842a;
+  --black:#070707; --panel:#101010; --panel2:#171717;
+  --line:#2a2a2a; --txt:#f5f1e8; --muted:#a39d92;
+  --red:#e01b3d; --green:#1fa94d; --green-dk:#16803a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--black);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.15;font-weight:700}
+.g{color:var(--gold)}
+.sec{padding:62px 0}
+
+/* ---------- Topo fixo ---------- */
+.topwrap{position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(0,0,0,.7)}
+.topbar{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:13.5px;padding:8px 12px;letter-spacing:.2px}
+.topbar b{background:#fff;color:var(--red);border-radius:5px;padding:1px 7px;margin-left:4px;font-variant-numeric:tabular-nums}
+header{background:#000;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.logo{font-family:"Playfair Display",serif;font-weight:700;font-size:21px;letter-spacing:1px;text-decoration:none;color:var(--gold)}
+.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:3.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+nav{display:flex;gap:24px}
+nav a{color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;opacity:.8}
+nav a:hover{opacity:1;color:var(--gold)}
+.btn-head{background:var(--gold);color:#000;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:13.5px;white-space:nowrap}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:900;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;border-radius:12px;padding:19px 30px;font-size:19px;letter-spacing:.3px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(180deg,#2bc45f,var(--green-dk));box-shadow:0 5px 0 #0d5c28,0 14px 30px rgba(31,169,77,.3)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-lt),var(--gold-dk));color:#140f00;box-shadow:0 5px 0 #6e5618,0 14px 30px rgba(212,175,55,.3)}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.secure{font-size:13.5px;color:var(--muted);margin-top:10px;font-weight:600;text-align:center}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 44px;background:radial-gradient(ellipse at 70% 0%,#1d1708 0,var(--black) 58%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:14px 44px;align-items:center;
+  grid-template-areas:"kicker img" "title img" "sub img" "cta img";align-content:center}
+.kicker{grid-area:kicker;display:inline-block;justify-self:start;border:1px solid var(--gold);color:var(--gold);
+  font-size:11.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.hero h1{grid-area:title;font-size:43px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.sub{grid-area:sub;font-size:17px;color:var(--muted);max-width:450px}
+.hero .cta-box{grid-area:cta;max-width:450px;margin-top:8px}
+.hero .cta-box .btn{width:100%}
+.shot{grid-area:img;position:relative}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.8)}
+/* espaço reservado enquanto não há imagem */
+.ph{aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(145deg,#181206,#0b0b0b 55%,#15100a);
+  display:grid;place-items:center;text-align:center;padding:24px;box-shadow:0 26px 60px rgba(0,0,0,.8)}
+.ph .in{max-width:260px}
+.ph .mark{font-family:"Playfair Display",serif;font-size:50px;color:var(--gold);opacity:.55;line-height:1}
+.ph .t{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600;line-height:1.5}
+.ph code{color:var(--gold);font-size:12px}
+.shot .seal{position:absolute;right:-8px;top:-12px;background:var(--red);color:#fff;font-weight:900;font-size:12px;
+  padding:9px 14px;border-radius:999px;transform:rotate(7deg);box-shadow:0 8px 20px rgba(0,0,0,.6);letter-spacing:.5px}
+
+/* ---------- Faixa de dor ---------- */
+.strip{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.strip .wrap{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--muted)}
+.strip span b{color:var(--gold)}
+
+/* ---------- Dores ---------- */
+.pain h2{font-size:33px;text-align:center;margin-bottom:10px}
+.pain .lead{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 34px;font-size:16.5px}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:860px;margin:0 auto}
+.plist div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;
+  padding:16px 18px;font-size:15.5px;font-weight:500;display:flex;gap:11px;align-items:flex-start}
+.plist div:before{content:"✕";color:var(--red);font-weight:900;font-size:14px;margin-top:3px}
+.pain .after{text-align:center;margin-top:30px;font-size:17px;color:var(--txt);font-weight:600}
+
+/* ---------- Método ---------- */
+.met{background:var(--panel);border-top:1px solid var(--line)}
+.met h2{font-size:33px;text-align:center;margin-bottom:8px}
+.met .lead{text-align:center;color:var(--muted);margin-bottom:36px;font-size:16.5px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mod{background:#0c0c0c;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;transition:border-color .2s}
+.mod:hover{border-color:var(--gold)}
+.mod .n{font-family:"Playfair Display",serif;font-size:34px;color:var(--gold);opacity:.45;line-height:1}
+.mod h3{font-size:19px;margin:6px 0 8px}
+.mod p{font-size:14.5px;color:var(--muted)}
+
+/* ---------- Depoimentos ---------- */
+.depo h2{font-size:33px;text-align:center;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stars{color:var(--gold);font-size:17px;letter-spacing:3px;margin-bottom:11px}
+.card p{font-size:15px;font-style:italic;color:#e6e0d4}
+.card .who{display:flex;gap:11px;align-items:center;margin-top:15px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;
+  background:linear-gradient(145deg,var(--gold),var(--gold-dk));color:#000;flex:0 0 40px}
+.card .nm{font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.3}
+
+/* ---------- Bônus ---------- */
+.bonus{background:var(--panel);border-top:1px solid var(--line)}
+.bonus h2{font-size:33px;text-align:center;margin-bottom:8px}
+.bonus .lead{text-align:center;color:var(--muted);margin-bottom:32px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bc{border:1px dashed var(--gold-dk);border-radius:14px;padding:22px;background:#0c0c0c;position:relative}
+.bc .n{position:absolute;top:-11px;left:18px;background:var(--gold);color:#000;font-weight:900;font-size:10.5px;
+  padding:3px 10px;border-radius:999px;letter-spacing:1px}
+.bc h3{font-size:18px;margin:8px 0 7px}
+.bc p{font-size:14.5px;color:var(--muted)}
+.bc .v{margin-top:11px;font-size:13.5px;font-weight:800}
+.bc .v s{color:var(--muted)}
+.bc .v b{color:var(--gold)}
+
+/* ---------- Oferta ---------- */
+.offer{background:radial-gradient(ellipse at 20% 0%,#1d1708 0,#000 60%);border-top:1px solid var(--line)}
+.offer .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.offer h2{font-size:33px;color:var(--gold)}
+.offer ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.offer li{display:flex;gap:11px;font-size:16px;font-weight:600;align-items:center}
+.offer li:before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff}
+.price{border:1px solid var(--gold);border-radius:18px;padding:26px;text-align:center;background:rgba(212,175,55,.05)}
+.price .from{font-size:16px;color:var(--muted);font-weight:600}
+.price .from s{color:var(--red)}
+.price .por{font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.price .v{font-family:"Playfair Display",serif;font-size:66px;color:var(--gold);line-height:1;margin:4px 0}
+.price .pay{font-size:15px;font-weight:600;color:var(--muted)}
+.timer{display:flex;justify-content:center;gap:7px;margin:18px 0 6px}
+.timer div{background:#fff;color:#000;border-radius:8px;min-width:58px;padding:7px 4px;font-family:"Playfair Display",serif;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-family:Inter;font-size:10px;color:#666;font-weight:800;margin-top:3px}
+.tlbl{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--red)}
+.stock{margin-top:15px;text-align:left}
+.stock .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted)}
+.stock .bar{height:10px;border-radius:999px;background:#222;overflow:hidden;margin-top:5px}
+.stock .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px}
+.cta-final{text-align:center;margin-top:38px}
+.cta-final .btn{font-size:21px;padding:22px 34px}
+.trust{display:flex;justify-content:center;gap:26px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--muted);flex-wrap:wrap}
+
+/* ---------- Garantia ---------- */
+.gar{background:var(--panel);border-top:1px solid var(--line)}
+.gar .wrap{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.seal2{width:138px;height:138px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;text-align:center;
+  font-family:"Playfair Display",serif;color:var(--gold);line-height:1;flex:0 0 138px}
+.seal2 b{font-size:48px;display:block}
+.seal2 small{font-size:12px;letter-spacing:2px;font-family:Inter;font-weight:800;display:block;margin-top:3px}
+.gar h3{font-size:26px}
+.gar p{font-size:16.5px;color:var(--muted);margin-top:8px;max-width:560px}
+
+/* ---------- FAQ ---------- */
+.faq h2{text-align:center;font-size:33px;margin-bottom:26px}
+.faq details{max-width:740px;margin:0 auto 11px;border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:var(--panel)}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-size:23px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:9px;color:var(--muted);font-size:15px}
+.faq .cta{text-align:center;margin-top:32px}
+
+footer{background:#000;border-top:1px solid var(--line);color:#6f6a62;text-align:center;padding:30px 20px;font-size:12.5px}
+footer p+p{margin-top:7px}
+
+/* ---------- Barra fixa mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0c0c0c;border-top:1px solid var(--gold-dk);
+  padding:9px 13px;display:none;align-items:center;gap:11px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .p{font-weight:700;font-size:12px;line-height:1.15;color:var(--muted)}
+.sticky .p b{display:block;color:var(--gold);font-size:19px;font-family:"Playfair Display",serif}
+.sticky .btn{flex:1;font-size:14.5px;padding:13px 8px;box-shadow:0 3px 0 #0d5c28}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  nav{display:none}
+  header .wrap{height:52px}
+  .topbar{font-size:12.5px;padding:7px 10px;white-space:nowrap}
+  .topbar .full{display:none}
+  .logo{font-size:18px}
+  .btn-head{padding:8px 13px;font-size:12.5px}
+  .sec{padding:44px 0}
+  /* Hero compacto: título → imagem → botão, sem rolar */
+  .hero{padding:14px 0 26px;text-align:center}
+  .hero .wrap{grid-template-columns:1fr;gap:11px;grid-template-areas:"kicker" "title" "img" "cta" "sub"}
+  .kicker{justify-self:center;font-size:10.5px;padding:5px 11px}
+  .hero h1{font-size:27px}
+  .hero p.sub{font-size:15px;margin:4px auto 0;max-width:420px}
+  .hero .cta-box{margin:0 auto;max-width:460px}
+  .hero .cta-box .btn{font-size:clamp(14px,4.1vw,19px);padding:17px 10px;white-space:nowrap}
+  .shot{max-width:min(42vh,300px);margin:0 auto;width:100%}
+  .ph{aspect-ratio:4/5}
+  .ph .mark{font-size:38px}.ph .t{font-size:11px}
+  .plist,.mods,.cards,.bgrid,.offer .grid{grid-template-columns:1fr}
+  .gar .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .gar p{margin-left:auto;margin-right:auto}
+  .pain h2,.met h2,.depo h2,.bonus h2,.faq h2{font-size:25px}
+  .offer h2{font-size:25px;text-align:center}
+  .btn{font-size:16px;padding:17px 18px;width:100%}
+  .cta-final .btn{font-size:16px;padding:18px 14px}
+  .strip .wrap{gap:14px;font-size:12.5px}
+  .sticky{display:flex}
+  body{padding-bottom:74px}
+}
+@media (max-width:520px){
+  .price .v{font-size:54px}
+  .timer div{min-width:52px;font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo fixo: urgência + header -->
+<div class="topwrap">
+  <div class="topbar">🔥 <span class="full">ACESSO COM </span>DESCONTO SÓ HOJE<span class="full">, <span id="hoje"></span></span> — termina em <b id="topTimer">00:00:00</b></div>
+  <header>
+    <div class="wrap">
+      <a href="#" class="logo">Método Rainha<small>Para mulheres de valor</small></a>
+      <nav>
+        <a href="#para-si">É para si?</a>
+        <a href="#metodo">O método</a>
+        <a href="#depoimentos">Resultados</a>
+        <a href="#garantia">Garantia</a>
+      </nav>
+      <a href="#oferta" class="btn-head">Quero agora</a>
+    </div>
+  </header>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">Método digital · Acesso imediato</span>
+    <h1>Pare de implorar. Faça ele <em>voltar a correr atrás de si</em>.</h1>
+    <p class="sub">O passo a passo para recuperar o seu valor, mudar a postura e virar o jogo — sem mensagens desesperadas e sem perder a dignidade.</p>
+    <div class="shot">
+      <span class="seal">−60% HOJE</span>
+      <!-- TROQUE POR: <img src="assets/capa.jpg" alt="Método Rainha"> -->
+      <div class="ph"><div class="in">
+        <div class="mark">&#10070;</div>
+        <div class="t">Coloque aqui a sua imagem<br><code>relacionamento/assets/capa.jpg</code><br>formato 4:5 (ex.: 1080×1350)</div>
+      </div></div>
+    </div>
+    <div class="cta-box">
+      <a href="#oferta" class="btn btn-green pulse js-cta">QUERO O MÉTODO POR 199 MT</a>
+      <div class="secure">🔒 Acesso imediato · M-Pesa ou e-Mola</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>+1.200</b> mulheres já aplicaram</span>
+    <span><b>7 dias</b> de garantia total</span>
+    <span><b>100%</b> discreto e sigiloso</span>
+  </div>
+</div>
+
+<!-- DORES -->
+<section class="sec pain" id="para-si">
+  <div class="wrap">
+    <h2>Se você se reconhece <span class="g">em pelo menos uma</span> destas situações…</h2>
+    <p class="lead">Então este método foi feito exatamente para si.</p>
+    <div class="plist">
+      <div>Ele terminou do nada e você até hoje não entendeu o porquê.</div>
+      <div>Você já pediu desculpas, já se humilhou — e nada mudou.</div>
+      <div>As mensagens dele ficaram frias, curtas, demoradas.</div>
+      <div>Você sente que deixou de ser a prioridade dele.</div>
+      <div>Ele dá atenção a outras mulheres nas redes e ignora você.</div>
+      <div>Você fica horas a olhar o telemóvel à espera de uma resposta.</div>
+    </div>
+    <p class="after">O problema não é você. É a <span class="g">postura</span> que ninguém lhe ensinou a ter.</p>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="sec met" id="metodo">
+  <div class="wrap">
+    <h2>O que você vai receber no <span class="g">Método Rainha</span></h2>
+    <p class="lead">6 passos práticos, em linguagem simples, para aplicar a partir de hoje.</p>
+    <div class="mods">
+      <div class="mod"><div class="n">01</div><h3>Por que ele esfriou</h3><p>Entenda o que realmente acontece na cabeça dele quando o interesse cai — e pare de adivinhar.</p></div>
+      <div class="mod"><div class="n">02</div><h3>O Silêncio Estratégico</h3><p>Como e por quanto tempo recuar para ele sentir a sua falta, em vez de se afastar ainda mais.</p></div>
+      <div class="mod"><div class="n">03</div><h3>A Mensagem que Reacende</h3><p>O que escrever para reabrir a conversa sem parecer carente — com exemplos prontos.</p></div>
+      <div class="mod"><div class="n">04</div><h3>Efeito Nostalgia</h3><p>Como trazer de volta a memória da melhor fase de vocês e reacender o que ele sentia.</p></div>
+      <div class="mod"><div class="n">05</div><h3>Postura de Rainha</h3><p>O comportamento que faz qualquer homem reconhecer o seu valor — dentro ou fora da relação.</p></div>
+      <div class="mod"><div class="n">06</div><h3>O Reencontro</h3><p>Como conduzir o primeiro encontro para que ele venha atrás de si, e não o contrário.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec depo" id="depoimentos">
+  <div class="wrap">
+    <h2>Mulheres que <span class="g">viraram o jogo</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p>“Eu estava a mandar mensagem todos os dias e ele não respondia. Apliquei o passo 2 e em duas semanas ele é que me procurou.”</p>
+        <div class="who"><div class="av">C</div><div class="nm">Celma M.<br>Maputo</div></div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p>“O que mais mudou foi eu. Parei de implorar e recuperei o respeito por mim. O resto veio sozinho.”</p>
+        <div class="who"><div class="av">N</div><div class="nm">Nércia T.<br>Beira</div></div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p>“Linguagem simples, direto ao ponto. Li tudo numa noite e no dia seguinte já sabia o que fazer.”</p>
+        <div class="who"><div class="av">A</div><div class="nm">Argentina S.<br>Nampula</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="sec bonus">
+  <div class="wrap">
+    <h2>🎁 Bónus de <span class="g">hoje</span></h2>
+    <p class="lead">Incluídos sem pagar nada a mais — só para quem entrar durante a oferta.</p>
+    <div class="bgrid">
+      <div class="bc"><span class="n">BÓNUS 1</span><h3>50 Mensagens Prontas</h3><p>Textos testados para cada situação: ele ignorou, ele respondeu frio, ele chamou para sair.</p><div class="v">De <s>250 MT</s> por <b>GRÁTIS</b></div></div>
+      <div class="bc"><span class="n">BÓNUS 2</span><h3>Guia: Ele Me Bloqueou</h3><p>O que fazer, e o que nunca fazer, quando ele bloqueia ou deixa de responder por completo.</p><div class="v">De <s>200 MT</s> por <b>GRÁTIS</b></div></div>
+      <div class="bc"><span class="n">BÓNUS 3</span><h3>7 Dias de Autoestima</h3><p>Um exercício curto por dia para recuperar a sua confiança — a base de tudo o que vem depois.</p><div class="v">De <s>200 MT</s> por <b>GRÁTIS</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="sec gar" id="garantia">
+  <div class="wrap">
+    <div class="seal2"><div><b>7</b><small>DIAS</small></div></div>
+    <div>
+      <h3>O risco é todo meu</h3>
+      <p>Leia tudo, aplique e, se sentir que não é para si, peça o reembolso em até 7 dias. Devolvemos cada metical, sem perguntas e sem burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="sec offer" id="oferta">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>Comece hoje a virar o jogo</h2>
+        <ul>
+          <li>Método completo em PDF — 6 passos</li>
+          <li>Os 3 bónus, no valor de 650 MT</li>
+          <li>Acesso imediato no seu telemóvel</li>
+          <li>Leia quantas vezes quiser, para sempre</li>
+          <li>Garantia total de 7 dias</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="from">De <s>499 MT</s></div>
+        <div class="por">Hoje por apenas</div>
+        <div class="v">199 MT</div>
+        <div class="pay">Pagamento único · M-Pesa ou e-Mola</div>
+        <div class="timer" aria-live="polite">
+          <div><span id="h">00</span><small>HORAS</small></div>
+          <div><span id="m">00</span><small>MIN</small></div>
+          <div><span id="s">00</span><small>SEG</small></div>
+        </div>
+        <div class="tlbl">⏰ O preço sobe quando o relógio zerar</div>
+        <div class="stock">
+          <div class="t"><span>Vagas com desconto</span><span id="stockPct">84% esgotadas</span></div>
+          <div class="bar"><i id="stockBar" style="width:84%"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-final">
+      <a href="#" class="btn btn-green pulse js-checkout">🔥 SIM! QUERO COMEÇAR AGORA</a>
+      <div class="trust"><span>💳 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>🛡️ 7 dias de garantia</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como recebo o método?</summary><p>Assim que o pagamento é confirmado, recebe no seu e-mail o link para abrir o material. Funciona no telemóvel, sem precisar de computador.</p></details>
+    <details><summary>Funciona mesmo se ele já me bloqueou?</summary><p>O bónus 2 foi feito exatamente para esse caso. Não há garantia de que uma pessoa volte — isso depende dela. O que o método garante é que você vai parar de agir por desespero e passar a agir com estratégia e valor próprio.</p></details>
+    <details><summary>Quanto tempo demora a ver mudança?</summary><p>A mudança na sua postura começa no primeiro dia. Na relação, a maioria relata diferença entre a segunda e a quarta semana.</p></details>
+    <details><summary>Serve só para ex, ou também para o namoro atual?</summary><p>Os dois. Serve para reconquistar quem se afastou e também para recuperar o valor dentro de uma relação que esfriou.</p></details>
+    <details><summary>É discreto? Alguém vai saber?</summary><p>Totalmente discreto. O nome que aparece no pagamento é neutro e o material é só seu.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p>M-Pesa, e-Mola e cartão. Pagamento único, sem mensalidades.</p></details>
+    <div class="cta"><a href="#oferta" class="btn btn-gold js-cta">Quero garantir o meu acesso</a></div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="ano"></span> Método Rainha. Todos os direitos reservados.</p>
+  <p>Este produto é de carácter educativo e não garante resultados. Os resultados variam de pessoa para pessoa e dependem da aplicação de cada uma.</p>
+</footer>
+
+<!-- Barra fixa mobile -->
+<div class="sticky" id="sticky">
+  <div class="p">Só hoje<b>199 MT</b></div>
+  <a href="#" class="btn btn-green js-checkout">🔥 Quero agora</a>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — edite aqui
+   ========================================================= */
+const CONFIG = {
+  // ⚠️ TROQUE pelo link do checkout DESTE produto (o de baixo é o da caligrafia).
+  CHECKOUT_URL: "",
+  TIMER_MINUTES: 15,          // duração do contador de urgência
+  STOCK_START: 84, STOCK_MAX: 96
+};
+
+/* ---------- Checkout + UTMs ---------- */
+document.querySelectorAll('.js-checkout, .js-cta, .btn-head').forEach(a=>{
+  a.href = CONFIG.CHECKOUT_URL || '#oferta';
+  if (CONFIG.CHECKOUT_URL) a.target = '_self';
+});
+if (CONFIG.CHECKOUT_URL && location.search) {
+  document.querySelectorAll('.js-checkout, .js-cta, .btn-head').forEach(a=>{
+    const u = new URL(a.href); new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v)); a.href = u;
+  });
+}
+
+/* ---------- Data de hoje ---------- */
+const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const d=new Date();
+document.getElementById('hoje').textContent = d.getDate()+' de '+meses[d.getMonth()];
+document.getElementById('ano').textContent = d.getFullYear();
+
+/* ---------- Contador persistente ---------- */
+const KEY='rainha_deadline';
+let deadline=+localStorage.getItem(KEY);
+if(!deadline || deadline < Date.now()-864e5){ deadline = Date.now()+CONFIG.TIMER_MINUTES*60e3; localStorage.setItem(KEY,deadline); }
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const left=Math.max(0,deadline-Date.now());
+  const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4), s=Math.floor(left%6e4/1e3);
+  document.getElementById('h').textContent=pad(h);
+  document.getElementById('m').textContent=pad(m);
+  document.getElementById('s').textContent=pad(s);
+  document.getElementById('topTimer').textContent=pad(h)+':'+pad(m)+':'+pad(s);
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Barra de vagas ---------- */
+let stock=CONFIG.STOCK_START;
+function setStock(){ document.getElementById('stockBar').style.width=stock+'%'; document.getElementById('stockPct').textContent=stock+'% esgotadas'; }
+setStock();
+setInterval(()=>{ if(stock<CONFIG.STOCK_MAX){ stock++; setStock(); } }, 45000);
+
+/* ---------- Barra fixa mobile ---------- */
+const st=document.getElementById('sticky'), offer=document.getElementById('oferta');
+addEventListener('scroll',()=>{
+  const r = offer.getBoundingClientRect();
+  st.classList.toggle('show', scrollY > 480 && !(r.top < innerHeight && r.bottom > 0));
+},{passive:true});
+</script>
+</body>
+</html>
