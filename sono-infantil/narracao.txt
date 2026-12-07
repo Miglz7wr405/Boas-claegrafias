@@ -1,0 +1,38 @@
+NARRACAO — Metodo de Sono Infantil (Mocambique)
+Voz escolhida no ElevenLabs: "Claudia - Friendly"
+voice_id: JGnWZj684pcXmK2SxYIv
+Modelo: eleven_v4
+(base de portugues europeu com calor angolano — o mais proximo do sotaque mocambicano
+que existe na biblioteca; nao ha voz mocambicana)
+
+--- TEXTO ---
+
+Sao tres da manha. Outra vez.
+
+E neste momento, aqui em Mocambique, nao e so a senhora que esta acordada.
+Sao milhares de maes. Em Maputo, na Matola, na Beira.
+
+O bebe chora. A senhora levanta-se. E ja perdeu a conta... quatro vezes, so esta noite.
+
+Mae, ouca bem. Isto nao e uma fase. E falta de metodo.
+
+As nossas criancas podem dormir a noite inteira. Podem mesmo.
+
+Um bebe que dorme doze horas por noite nao e sorte. E tecnica.
+
+E essa tecnica esta aqui, a sua espera.
+
+Nao aguente mais uma madrugada. Toque agora em Saiba Mais.
+
+--- MARCACAO DAS LEGENDAS (ja queimadas no video) ---
+00.00 - 03.40  Sao tres da manha. Outra vez.
+03.40 - 08.20  E aqui em Mocambique nao e so a senhora que esta acordada.
+08.20 - 12.40  Sao milhares de maes. Maputo. Matola. Beira.
+12.40 - 16.20  O bebe chora. A senhora levanta-se.
+16.20 - 20.20  Ja perdeu a conta. Quatro vezes so esta noite.
+20.20 - 24.00  Mae, ouca bem: isto nao e uma fase.
+24.00 - 27.20  E falta de metodo.
+27.20 - 31.40  As nossas criancas podem dormir a noite inteira.
+31.40 - 35.00  Doze horas por noite nao e sorte. E tecnica.
+35.00 - 37.35  E essa tecnica esta aqui.
+37.35 - 40.85  CARTAO FINAL: Nao e sorte. E metodo. / Toque em SAIBA MAIS
