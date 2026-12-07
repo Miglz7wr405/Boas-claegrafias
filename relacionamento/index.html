@@ -543,7 +543,6 @@ footer p+p{margin-top:7px}
 const CONFIG = {
   // Link do checkout do Método Rainha (189 MT).
   CHECKOUT_URL: "https://checkout.escalepay.com/8956105",
-  TIMER_MINUTES: 15,          // duração do contador de urgência
   STOCK_START: 84, STOCK_MAX: 96
 };
 
@@ -564,13 +563,13 @@ const d=new Date();
 document.getElementById('hoje').textContent = d.getDate()+' de '+meses[d.getMonth()];
 document.getElementById('ano').textContent = d.getFullYear();
 
-/* ---------- Contador persistente ---------- */
-const KEY='rainha_deadline';
-let deadline=+localStorage.getItem(KEY);
-if(!deadline || deadline < Date.now()-864e5){ deadline = Date.now()+CONFIG.TIMER_MINUTES*60e3; localStorage.setItem(KEY,deadline); }
+/* ---------- Contador até à meia-noite (oferta "só hoje") ---------- */
 const pad=n=>String(n).padStart(2,'0');
+function fimDoDia(){ const x=new Date(); x.setHours(24,0,0,0); return x.getTime(); }
+let deadline=fimDoDia();
 function tick(){
-  const left=Math.max(0,deadline-Date.now());
+  let left=deadline-Date.now();
+  if(left<=0){ deadline=fimDoDia(); left=deadline-Date.now(); }
   const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4), s=Math.floor(left%6e4/1e3);
   document.getElementById('h').textContent=pad(h);
   document.getElementById('m').textContent=pad(m);
