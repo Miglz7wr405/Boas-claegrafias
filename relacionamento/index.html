@@ -346,7 +346,7 @@ footer p+p{margin-top:7px}
       </div>
     </div>
     <div class="cta-box">
-      <a href="#oferta" class="btn btn-green pulse js-cta">QUERO O MÉTODO POR 199 MT</a>
+      <a href="#oferta" class="btn btn-green pulse js-cta">QUERO O MÉTODO POR 189 MT</a>
       <div class="secure">🔒 Acesso imediato · M-Pesa ou e-Mola</div>
       <div class="live"><i></i><span id="liveN">41</span> mulheres a ver esta página agora</div>
     </div>
@@ -467,8 +467,8 @@ footer p+p{margin-top:7px}
   </div>
 </section>
 
-<div class="warn">⚠️ O preço volta a 499 MT assim que o contador zerar.
-  <small>Nesta página, e só hoje, paga 199 MT. Depois disso o link fecha.</small></div>
+<div class="warn">⚠️ O preço volta a 475 MT assim que o contador zerar.
+  <small>Nesta página, e só hoje, paga 189 MT. Depois disso o link fecha.</small></div>
 
 <!-- OFERTA -->
 <section class="sec offer" id="oferta">
@@ -486,9 +486,9 @@ footer p+p{margin-top:7px}
       </div>
       <div class="price">
         <div class="mock"><img src="assets/capa.jpg" alt="Método Rainha — e-book" loading="lazy"></div>
-        <div class="from">De <s>499 MT</s></div>
+        <div class="from">De <s>475 MT</s></div>
         <div class="por">Hoje por apenas</div>
-        <div class="v">199 MT</div>
+        <div class="v">189 MT</div>
         <div class="pay">Pagamento único · M-Pesa ou e-Mola</div>
         <div class="timer" aria-live="polite">
           <div><span id="h">00</span><small>HORAS</small></div>
@@ -532,7 +532,7 @@ footer p+p{margin-top:7px}
 
 <!-- Barra fixa mobile -->
 <div class="sticky" id="sticky">
-  <div class="p">Só hoje<b>199 MT</b></div>
+  <div class="p">Só hoje<b>189 MT</b></div>
   <a href="#" class="btn btn-green js-checkout">🔥 Quero agora</a>
 </div>
 
@@ -541,9 +541,8 @@ footer p+p{margin-top:7px}
    CONFIGURAÇÃO — edite aqui
    ========================================================= */
 const CONFIG = {
-  // ⚠️ TROQUE pelo link do checkout DESTE produto (o de baixo é o da caligrafia).
-  CHECKOUT_URL: "",
-  TIMER_MINUTES: 15,          // duração do contador de urgência
+  // Link do checkout do Método Rainha (189 MT).
+  CHECKOUT_URL: "https://checkout.escalepay.com/8956105",
   STOCK_START: 84, STOCK_MAX: 96
 };
 
@@ -564,13 +563,13 @@ const d=new Date();
 document.getElementById('hoje').textContent = d.getDate()+' de '+meses[d.getMonth()];
 document.getElementById('ano').textContent = d.getFullYear();
 
-/* ---------- Contador persistente ---------- */
-const KEY='rainha_deadline';
-let deadline=+localStorage.getItem(KEY);
-if(!deadline || deadline < Date.now()-864e5){ deadline = Date.now()+CONFIG.TIMER_MINUTES*60e3; localStorage.setItem(KEY,deadline); }
+/* ---------- Contador até à meia-noite (oferta "só hoje") ---------- */
 const pad=n=>String(n).padStart(2,'0');
+function fimDoDia(){ const x=new Date(); x.setHours(24,0,0,0); return x.getTime(); }
+let deadline=fimDoDia();
 function tick(){
-  const left=Math.max(0,deadline-Date.now());
+  let left=deadline-Date.now();
+  if(left<=0){ deadline=fimDoDia(); left=deadline-Date.now(); }
   const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4), s=Math.floor(left%6e4/1e3);
   document.getElementById('h').textContent=pad(h);
   document.getElementById('m').textContent=pad(m);
@@ -631,7 +630,7 @@ addEventListener('scroll',()=>{
     const n=nomes[Math.floor(Math.random()*nomes.length)];
     const c=sitios[Math.floor(Math.random()*sitios.length)];
     const min=1+Math.floor(Math.random()*9);
-    t.innerHTML='\u2705 <b>'+n+'</b>, de '+c+', acabou de garantir o acesso.<small>h\u00e1 '+min+' min \u00b7 pagou 199 MT</small>';
+    t.innerHTML='\u2705 <b>'+n+'</b>, de '+c+', acabou de garantir o acesso.<small>h\u00e1 '+min+' min \u00b7 pagou 189 MT</small>';
     t.classList.add('show');
     setTimeout(()=>t.classList.remove('show'),5200);
   }
