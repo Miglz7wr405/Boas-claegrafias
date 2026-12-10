@@ -1,15 +1,13 @@
-Narração — Sono do Bebé (Moçambique)
-Voz: Claudia Friendly (ElevenLabs, PT-PT, próxima do sotaque moçambicano)
-Duração: 39.55s
+Narração — Sono do Bebé (Moçambique) — versão 2K
+Voz: "Mãe Moz - Anúncio Urgente" (voz desenhada no ElevenLabs: mãe moçambicana, forte, urgente)
+Música: instrumental própria (ElevenLabs Music), piano + cordas + batida, sem voz
+Vídeo: 1440x1800 (4:5), upscale com IA (Real-ESRGAN), 33,2s
 
-00:00  "Mãe, o seu filho não dorme à noite?"
-00:03  "Chora, acorda, grita — e você já tentou de tudo."
-00:08  "Chá, massagem, dormir com ele ao colo…"
-00:11  "Nada funciona."
-00:14  "São milhares de mães, no país inteiro, com a mesma luta."
-00:18  "Mas aqui em Moçambique, muitas mães já descobriram o Método."
-00:22  "Em três noites."
-00:24  "Sem chá, sem remédio, sem charlatanice."
-00:28  "As nossas crianças precisam dormir — e você também."
-00:32  "Toque agora em SAIBA MAIS."
-00:35  "Comece hoje. A primeira noite muda tudo."
+Mãe, pare tudo e escute.
+O seu filho acorda de madrugada, chora, e você já não aguenta mais?
+Eu sei como é, porque eu também passei por isso.
+Noites sem dormir, o corpo destruído, e no dia seguinte ainda tem de trabalhar.
+Mas olhe: aqui em Moçambique, muitas mães já descobriram um método simples
+que faz o bebé dormir a noite toda. Sem remédio, sem chá.
+Em poucos dias, as nossas crianças dormem, e a mãe finalmente descansa.
+Não deixe para amanhã. Toque agora em Saiba Mais e comece hoje à noite!
